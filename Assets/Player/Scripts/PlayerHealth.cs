@@ -20,12 +20,16 @@ public class PlayerHealth : MonoBehaviour
     [field: SerializeField] public float CurrentShield { get; private set; }
     [field: SerializeField] public int CurrentHearts { get; private set; }
 
+    public float MaxHealth => maxHealth;
+    public float MaxShield => maxShield;
     public bool IsDead => CurrentHealth <= 0f;
 
     public event Action OnHurt;
     public event Action OnBurned;
     public event Action OnDied;
     public event Action OnRevived;
+
+    private bool deathHandled;
 
     private void OnValidate()
     {
@@ -41,43 +45,44 @@ public class PlayerHealth : MonoBehaviour
         CurrentHealth = maxHealth;
         CurrentShield = 0f;
         CurrentHearts = startingHearts;
+        deathHandled = false;
     }
 
-    public void TakeDamage(float amount = -1f)
+    public void TakeDamage(float amount = -1f, bool bypassShield = false)
     {
         float damage = amount < 0f ? defaultNormalDamage : amount;
-        if (ApplyDamageMath(damage))
-        {
+        if (ApplyDamageMath(damage, bypassShield))
             OnHurt?.Invoke();
-        }
     }
 
-    public void TakeFireDamage(float amount = -1f)
+    public void TakeFireDamage(float amount = -1f, bool bypassShield = false)
     {
         float damage = amount < 0f ? defaultFireDamage : amount;
-        if (ApplyDamageMath(damage))
-        {
+        if (ApplyDamageMath(damage, bypassShield))
             OnBurned?.Invoke();
-        }
     }
 
-    private bool ApplyDamageMath(float amount)
+
+    public void TakeDamageOverTime(float amount, bool bypassShield = false)
+    {
+        ApplyDamageMath(amount, bypassShield);
+    }
+
+    private bool ApplyDamageMath(float amount, bool bypassShield)
     {
         if (IsDead || amount <= 0f)
             return false;
 
-        if (CurrentShield > 0f)
+        if (!bypassShield && CurrentShield > 0f)
         {
             if (CurrentShield >= amount)
             {
                 CurrentShield -= amount;
-                return false; 
+                return false;
             }
-            else
-            {
-                amount -= CurrentShield;
-                CurrentShield = 0f;
-            }
+
+            amount -= CurrentShield;
+            CurrentShield = 0f;
         }
 
         CurrentHealth = Mathf.Max(0f, CurrentHealth - amount);
@@ -89,6 +94,11 @@ public class PlayerHealth : MonoBehaviour
         }
 
         return true;
+    }
+
+    public void BreakShield()
+    {
+        CurrentShield = 0f;
     }
 
     public void RestoreHealth(float amount)
@@ -117,12 +127,16 @@ public class PlayerHealth : MonoBehaviour
         CurrentHearts--;
         CurrentHealth = maxHealth;
         CurrentShield = 0f;
+        deathHandled = false;
         OnRevived?.Invoke();
         return true;
     }
 
     public void Die()
     {
+        if (deathHandled) return;
+        deathHandled = true;
+
         CurrentHealth = 0f;
         CurrentShield = 0f;
         OnDied?.Invoke();

@@ -1,36 +1,46 @@
 using UnityEngine;
 
-public class IContainer : MonoBehaviour
+public class IContainer : Interactable
 {
-    /*
-    Garden: Lamp (Key Item), Dirty Gloves (Key Item)
+    [Header("Container Settings")]
+    public string rewardItem;          // e.g., "Lamp", "Kitchen Key", "Bedroom Key"
+    public string requiredItem;        // Leave blank unless needed (e.g., "Dirty Gloves")
+    public bool isTrapped;             // True for trapped Living Hall drawers
+    public float trapDamage = 20f;
+    public bool resetPlayerOnFail;     // True for Poisonous Food without gloves
+    public Transform failTeleportPoint;
 
+    private bool isSearched = false;
 
-    Living Hall: Drawers (Key Item - some trap the player, one holds the kitchen key)
-
-
-    Kitchen: Poisonous Food (Checks inventory for gloves; success gives Bedroom Key, failure triggers reset/damage)
-
-
-    Parents' Bedroom: Nightstand Drawer (Key Item)
-
-
-    Child's Bedroom: Toy Boxes (Key Item hidden under toys)
-
-
-    Dining Area: Stacked Plates & Cutlery (Searchable for keys) & Soup (Key Item hidden in bowl)
-
-    */
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void OnInteract(IPlayerTarget player)
     {
-        
-    }
+        if (isSearched)
+        {
+            Debug.Log("Already searched.");
+            return;
+        }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (!string.IsNullOrEmpty(requiredItem) && !player.HasItem(requiredItem))
+        {
+            Debug.Log($"Failed! Missing: {requiredItem}");
+            player.TakeDamage(trapDamage, true);
+            if (resetPlayerOnFail && failTeleportPoint != null)
+                player.TeleportTo(failTeleportPoint.position);
+            return;
+        }
+
+        isSearched = true;
+
+        if (isTrapped)
+        {
+            Debug.Log("It's a trap!");
+            player.TakeDamage(trapDamage);
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(rewardItem))
+        {
+            player.AddItem(rewardItem);
+        }
     }
 }

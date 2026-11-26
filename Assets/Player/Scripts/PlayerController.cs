@@ -21,6 +21,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float dodgeDuration = 0.3f;
     [SerializeField] private float dodgeStaminaCost = 25f;
 
+    [Header("External Forces")]
+    [SerializeField] private float externalVelocityDecay = 8f;
+
     [Header("Stamina")]
     [SerializeField] private float maxStamina = 100f;
     [SerializeField] private float staminaRegenRate = 15f;
@@ -41,6 +44,12 @@ public class PlayerController : MonoBehaviour
     public bool IsBusy => CurrentState != State.Normal;
     public PlayerHealth Health => playerHealth;
 
+    public bool IsInvulnerable => CurrentState == State.Dodging || CurrentState == State.Dead;
+    public bool IsAirborne => CurrentState == State.Jumping;
+
+    public float SlipMultiplier { get; set; } = 1f;
+    public bool ControlsInverted { get; set; }
+
     private Vector2 moveInput;
     private Vector2 facingDirection = Vector2.down;
     private Vector2 dodgeDirection;
@@ -51,6 +60,7 @@ public class PlayerController : MonoBehaviour
     private float dodgeTimer;
     private float jumpTimer;
     private Vector3 originalVisualPosition;
+    private Vector2 externalVelocity;
 
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
@@ -146,19 +156,33 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Vector2 velocity;
         switch (CurrentState)
         {
             case State.Dodging:
-                rb.linearVelocity = dodgeDirection * dodgeSpeed;
+                velocity = dodgeDirection * dodgeSpeed;
                 break;
             case State.Normal:
             case State.Jumping:
-                rb.linearVelocity = moveInput * activeMoveSpeed;
+                velocity = moveInput * activeMoveSpeed * SlipMultiplier;
                 break;
             default:
-                rb.linearVelocity = Vector2.zero;
+                velocity = Vector2.zero;
                 break;
         }
+
+        if (CurrentState != State.Dead && CurrentState != State.Dodging)
+            velocity += externalVelocity;
+
+        externalVelocity = Vector2.Lerp(
+            externalVelocity, Vector2.zero, externalVelocityDecay * Time.fixedDeltaTime);
+
+        rb.linearVelocity = velocity;
+    }
+
+    public void ApplyExternalVelocity(Vector2 velocity)
+    {
+        externalVelocity += velocity;
     }
 
     private void HandleInput()
@@ -174,6 +198,12 @@ public class PlayerController : MonoBehaviour
 
         float rawX = Input.GetAxisRaw("Horizontal");
         float rawY = Input.GetAxisRaw("Vertical");
+
+        if (ControlsInverted)
+        {
+            rawX = -rawX;
+            rawY = -rawY;
+        }
 
         if (rawX != 0f)
             moveInput = new Vector2(Mathf.Sign(rawX), 0f);
@@ -239,6 +269,7 @@ public class PlayerController : MonoBehaviour
     private void HandleDied()
     {
         CurrentState = State.Dead;
+        externalVelocity = Vector2.zero;
         moveInput = Vector2.zero;
         IsRunning = false;
         activeMoveSpeed = walkSpeed;
