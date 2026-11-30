@@ -39,6 +39,7 @@ public class HazardDamage : MonoBehaviour
             health.TakeDamage(damageAmount);
         }
 
+        AudioManager.Play(fireDamage ? Sfx.HazardFireZone : Sfx.HazardDamageZone, transform.position);
         nextDamageTime = Time.time + damageInterval;
     }
 }

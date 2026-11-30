@@ -162,6 +162,7 @@ public class PlayerController : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.OnDied += HandleDied;
+            playerHealth.OnRevived += HandleRevived;
         }
     }
 
@@ -171,6 +172,7 @@ public class PlayerController : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.OnDied -= HandleDied;
+            playerHealth.OnRevived -= HandleRevived;
         }
     }
 
@@ -322,6 +324,17 @@ public class PlayerController : MonoBehaviour
 
         ClearActionAnimationFlags();
         SetAnimBool(IsDeadHash, true);
+    }
+
+
+    private void HandleRevived()
+    {
+        CurrentState = State.Normal;
+        externalVelocity = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
+        CurrentStamina = maxStamina;
+
+        SetAnimBool(IsDeadHash, false);
     }
 
 

@@ -47,6 +47,7 @@ public class FallingHazard : Interactable
 
         hasFallen = true;
         isInteractable = false;
+        AudioManager.Play(Sfx.FallingHazardDrop, transform.position);
 
         if (triggerZone != null) triggerZone.enabled = false;
 

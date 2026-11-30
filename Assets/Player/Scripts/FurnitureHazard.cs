@@ -124,8 +124,26 @@ public class FurnitureHazard : MonoBehaviour
         }
     }
 
+    // GHOST TRIGGER
+    // True when the furniture is resting and can be launched by the ghost.
+    public bool CanBeTriggered =>
+        currentState == HazardState.Idle &&
+        player != null &&
+        playerHealth != null &&
+        !playerHealth.IsDead;
+
+    // Lets the ghost launch this furniture at the player from outside its
+    // detection radius. The charge, hit and return work exactly as normal.
+    public void TriggerCharge()
+    {
+        if (!CanBeTriggered)
+            return;
+
+        StartCharge(limitDistance: false);
+    }
+
     // START CHARGE
-    private void StartCharge()
+    private void StartCharge(bool limitDistance = true)
     {
         // Lock the player's current position
         chargeTarget = player.position;
@@ -138,7 +156,7 @@ public class FurnitureHazard : MonoBehaviour
         float distanceToPlayer =
             Vector2.Distance(rb.position, chargeTarget);
 
-        if (distanceToPlayer > chargeDistance)
+        if (limitDistance && distanceToPlayer > chargeDistance)
         {
             chargeTarget =
                 rb.position + chargeDirection * chargeDistance;
@@ -147,6 +165,7 @@ public class FurnitureHazard : MonoBehaviour
         hasHitPlayer = false;
 
         currentState = HazardState.Charging;
+        AudioManager.Play(Sfx.FurnitureCharge, rb.position);
     }
 
     // CHARGE
@@ -178,6 +197,7 @@ public class FurnitureHazard : MonoBehaviour
             {
                 hasHitPlayer = true;
                 playerHealth.TakeDamage(damage);
+                AudioManager.Play(Sfx.FurnitureHit, nextPosition);
 
                 StartReturning();
                 return;

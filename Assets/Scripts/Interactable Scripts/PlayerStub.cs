@@ -85,24 +85,13 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
         return best;
     }
 
-    // public void TakeDamage(float amount, bool bypassShield = false, bool isFire = false)
-    // {
-    //     if (playerHealth == null || amount <= 0f) return;
-    //     if (IsInvulnerable) return;
-
-    //     // if (isFire)
-    //     //     playerHealth.TakeFireDamage(amount, bypassShield);
-    //     // else
-    //     //     playerHealth.TakeDamage(amount, bypassShield);
-
-    // }
-
+    // PlayerHealth only has TakeDamage(float), so bypassShield and isFire
+    // are accepted for interface compatibility but cannot change behavior.
     public void TakeDamage(float amount, bool bypassShield = false, bool isFire = false)
     {
         if (playerHealth == null || amount <= 0f) return;
         if (IsInvulnerable) return;
 
-        // TEMPORARY: Use the existing one-parameter method.
         playerHealth.TakeDamage(amount);
     }
 
@@ -130,8 +119,10 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
 
     public void BreakShield()
     {
-        // TEMPORARY: Shield-breaking functionality disabled.
-        Debug.Log("[Player] BreakShield temporarily disabled.");
+        // Orbs are the only shield now: breaking it empties them all.
+        PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();
+        if (orbs != null && orbs.CurrentShield > 0)
+            orbs.UseShield(orbs.CurrentShield);
     }
 
     // public bool AddShield(float amount)
@@ -154,16 +145,20 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
 
     public bool AddShield(float amount)
     {
-        // TEMPORARY: Shield functionality disabled.
-        Debug.Log("[Player] AddShield temporarily disabled.");
-        return false;
+        // Shield pickups now give one orb.
+        if (playerHealth != null && playerHealth.IsDead) return false;
+
+        PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();
+        return orbs != null && orbs.CollectOrb(1);
     }
 
     public bool RestoreHealth(float amount)
     {
-        // TEMPORARY: Health restoration functionality disabled.
-        Debug.Log("[Player] RestoreHealth temporarily disabled.");
-        return false;
+        if (playerHealth == null || playerHealth.IsDead) return false;
+
+        float before = playerHealth.CurrentHealth;
+        playerHealth.RestoreHealth(amount);
+        return playerHealth.CurrentHealth > before;
     }
 
     public bool RestoreSanity(float amount)

@@ -40,6 +40,7 @@ public class GhostProjectile : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(damage);
+            AudioManager.Play(Sfx.GhostProjectileHit, transform.position);
             Destroy(gameObject);
         }
     }

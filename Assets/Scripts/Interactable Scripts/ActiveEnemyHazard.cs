@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class ActiveEnemyHazard : MonoBehaviour
 {
-    public enum EntityType { FireplacePush, FlyingKnife, BoilingWater, PossessedDoll, RockingHorse, Candelabra }
+    // Charging (Possessed Doll, Rocking Horse) is handled by FurnitureHazard, and
+    // projectiles (Flying Knife) by FlyingObject / ProjectileDamage in Assets/Player/Scripts.
+    // Values are pinned so objects already set up in scenes keep their type.
+    public enum EntityType { FireplacePush = 0, BoilingWater = 2, Candelabra = 5 }
     public EntityType entityType;
 
     [Header("Stats")]
-    public float speed = 6f;
     public float damage = 25f;
     public float pushForce = 10f;
     public bool breaksShieldOnHit = false;
@@ -17,7 +19,6 @@ public class ActiveEnemyHazard : MonoBehaviour
     public bool damageOnlyWhenActive = true;
 
     private bool isActive = false;
-    private Vector2 chargeDirection = Vector2.left;
 
     public bool IsAvailable => !isActive;
 
@@ -27,32 +28,10 @@ public class ActiveEnemyHazard : MonoBehaviour
 
         targetPlayer = player;
         isActive = true;
+        AudioManager.Play(Sfx.ActiveEnemyHazard, transform.position);
 
         if (entityType == EntityType.Candelabra)
             transform.Rotate(0f, 0f, 90f);
-
-        if (entityType == EntityType.RockingHorse && targetPlayer != null)
-            chargeDirection = ((Vector2)targetPlayer.position - (Vector2)transform.position).normalized;
-    }
-
-    void Update()
-    {
-        if (!isActive || targetPlayer == null) return;
-
-        switch (entityType)
-        {
-            case EntityType.FlyingKnife:
-            case EntityType.PossessedDoll:
-                transform.position = Vector2.MoveTowards(
-                    transform.position,
-                    targetPlayer.position,
-                    speed * Time.deltaTime);
-                break;
-
-            case EntityType.RockingHorse:
-                transform.position += (Vector3)(chargeDirection * speed * Time.deltaTime);
-                break;
-        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -73,7 +52,5 @@ public class ActiveEnemyHazard : MonoBehaviour
         }
 
         player.TakeDamage(damage, bypassShield: false, isFire: isFireHazard);
-
-        if (entityType == EntityType.FlyingKnife) Destroy(gameObject);
     }
 }

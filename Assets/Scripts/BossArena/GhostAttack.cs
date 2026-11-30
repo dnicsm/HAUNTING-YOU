@@ -71,6 +71,7 @@ public class GhostAttack : MonoBehaviour
         }
 
         lightsDisabled = true;
+        AudioManager.Play(Sfx.GhostLightsOut, transform.position);
 
         Debug.Log("Ghost turned off the lights!");
     }
@@ -87,6 +88,7 @@ public class GhostAttack : MonoBehaviour
         }
 
         lightsDisabled = false;
+        if (isActiveAndEnabled) AudioManager.Play(Sfx.GhostLightsOn, transform.position);
     }
 
     private void ThrowHazard()
@@ -116,6 +118,7 @@ public class GhostAttack : MonoBehaviour
             );
         }
 
+        AudioManager.Play(Sfx.GhostThrow, throwPoint.position);
         Debug.Log("Ghost threw a hazard!");
     }
 

@@ -33,11 +33,32 @@ public class CabinetInteractable : MonoBehaviour
     [SerializeField] private Transform launchPoint;
 
     [SerializeField] private float launchSpeed = 7f;
-    [SerializeField] private float upwardSpeed = 3f;
     [SerializeField] private float projectileLifetime = 4f;
     [SerializeField] private float spinSpeed = 360f;
 
+    [Header("Ghost Launch")]
+    [Tooltip("Seconds before the ghost can make this cabinet throw again.")]
+    [SerializeField] private float ghostLaunchCooldown = 8f;
+
     public bool IsOpened { get; private set; }
+
+    private float nextGhostLaunchTime;
+
+    // True when the ghost can make this cabinet throw its flying object.
+    // The cabinet stays closed, so its key/loot outcome is kept for the player.
+    public bool CanGhostLaunch =>
+        !IsOpened &&
+        flyingObjectPrefab != null &&
+        Time.time >= nextGhostLaunchTime;
+
+    public void GhostLaunch(Transform player)
+    {
+        if (!CanGhostLaunch)
+            return;
+
+        nextGhostLaunchTime = Time.time + ghostLaunchCooldown;
+        LaunchObject(player);
+    }
 
     public void ShowPrompt()
     {
@@ -58,6 +79,7 @@ public class CabinetInteractable : MonoBehaviour
 
         IsOpened = true;
         HidePrompt();
+        AudioManager.Play(Sfx.CabinetOpen, transform.position);
 
         CabinetOutcome outcome = ChooseOutcome();
 
@@ -135,6 +157,8 @@ public class CabinetInteractable : MonoBehaviour
 
             Destroy(key);
         }
+
+        AudioManager.Play(Sfx.KeyFound, spawnPosition);
     }
 
 
@@ -188,9 +212,8 @@ public class CabinetInteractable : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.simulated = true;
 
-        // Launch toward the player with an upward visual arc.
-        Vector2 launchDirection =
-            direction * launchSpeed + Vector2.up * upwardSpeed;
+        // Launch straight at the player.
+        Vector2 launchDirection = direction * launchSpeed;
 
         rb.linearVelocity = launchDirection;
 

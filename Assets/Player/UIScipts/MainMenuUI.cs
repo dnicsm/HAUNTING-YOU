@@ -31,6 +31,14 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private float transitionDuration = 1.2f;
     [SerializeField] private float optionsSlideDuration = 0.6f;
 
+    // True while the title menu is showing (the game is frozen behind it).
+    public static bool IsMenuOpen { get; private set; }
+
+    public bool IsOptionsOpen => optionsOpen;
+
+    [Header("First-time tutorial (optional)")]
+    [SerializeField] private TutorialController tutorial;
+
     private bool gameStarted;
     private bool optionsOpen;
     private bool isTransitioning;
@@ -47,8 +55,7 @@ public class MainMenuUI : MonoBehaviour
         if (optionsButton != null)
             optionsButton.onClick.AddListener(OpenOptions);
 
-        if (gameHUDOptionsButton != null)
-            gameHUDOptionsButton.onClick.AddListener(OpenOptions);
+        // The HUD gear opens the pause menu (PauseMenuController hooks it up).
 
         if (exitButton != null)
             exitButton.onClick.AddListener(ExitGame);
@@ -57,6 +64,8 @@ public class MainMenuUI : MonoBehaviour
             closeOptionsButton.onClick.AddListener(CloseOptions);
 
         SetGroup(mainMenuGroup, 1f, true);
+        IsMenuOpen = true;
+        Time.timeScale = 0f; // freeze the game behind the title menu
         SetGroup(gameHUDGroup, 0f, false);
         SetGroup(optionsGroup, 0f, false);
 
@@ -64,8 +73,18 @@ public class MainMenuUI : MonoBehaviour
             optionsPanel.anchoredPosition = optionsClosedTarget.anchoredPosition;
     }
 
+    // Set by Respawn so the reloaded level goes straight into the game.
+    public static bool SkipMenuOnNextLoad;
+
     private void Start()
     {
+        if (SkipMenuOnNextLoad)
+        {
+            SkipMenuOnNextLoad = false;
+            StartGame();
+            return;
+        }
+
         StartTitleAnimation();
     }
 
@@ -83,7 +102,8 @@ public class MainMenuUI : MonoBehaviour
             titleFloatDuration
         )
         .SetEase(Ease.InOutSine)
-        .SetLoops(-1, LoopType.Yoyo);
+        .SetLoops(-1, LoopType.Yoyo)
+        .SetUpdate(true);
     }
 
     public void StartGame()
@@ -93,6 +113,11 @@ public class MainMenuUI : MonoBehaviour
 
         gameStarted = true;
         isTransitioning = true;
+        IsMenuOpen = false;
+        Time.timeScale = 1f; // unfreeze the game
+
+        if (optionsOpen)
+            CloseOptions();
 
         titleTween?.Kill();
 
@@ -109,7 +134,7 @@ public class MainMenuUI : MonoBehaviour
 
         transitionSequence?.Kill();
 
-        transitionSequence = DOTween.Sequence();
+        transitionSequence = DOTween.Sequence().SetUpdate(true);
 
         if (mainMenuGroup != null)
         {
@@ -133,6 +158,9 @@ public class MainMenuUI : MonoBehaviour
             SetGroup(mainMenuGroup, 0f, false);
             SetGroup(gameHUDGroup, 1f, true);
             isTransitioning = false;
+
+            if (tutorial != null)
+                tutorial.BeginIfFirstTime();
         });
     }
 
@@ -163,7 +191,8 @@ public class MainMenuUI : MonoBehaviour
                 optionsOpenTarget.anchoredPosition,
                 optionsSlideDuration
             )
-            .SetEase(Ease.OutCubic);
+            .SetEase(Ease.OutCubic)
+            .SetUpdate(true);
     }
 
     public void CloseOptions()
@@ -181,6 +210,7 @@ public class MainMenuUI : MonoBehaviour
                 optionsSlideDuration
             )
             .SetEase(Ease.InCubic)
+            .SetUpdate(true)
             .OnComplete(() =>
             {
                 SetGroup(optionsGroup, 0f, false);
@@ -204,6 +234,7 @@ public class MainMenuUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        IsMenuOpen = false;
         titleTween?.Kill();
         optionsTween?.Kill();
         transitionSequence?.Kill();

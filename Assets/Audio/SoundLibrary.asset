@@ -1,0 +1,389 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02cd4f910eadf4a23b40a94327ba724c, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  defaultMusic:
+    clip: {fileID: 8300000, guid: 8738cd1e754924e2bb3bd9cbb1d8b352, type: 3}
+    volume: 0.5
+  defaultAmbience:
+    clip: {fileID: 8300000, guid: 90a7376263c854ad9ad00e9ceae7ef46, type: 3}
+    volume: 0.4
+  bossMusic:
+    clip: {fileID: 8300000, guid: fb1b5b039917242199efcb6dafc09924, type: 3}
+    volume: 0.6
+  slots:
+  - name: PlayerHurt
+    id: 0
+    clips:
+    - {fileID: 8300000, guid: 3ab23b782a4f94e50bc2894dc03160eb, type: 3}
+    - {fileID: 8300000, guid: 9c9f3805ea83e4be09a7525ce41e4768, type: 3}
+    - {fileID: 8300000, guid: 407470e4c960d4477af63ffd2de155fb, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: PlayerDeath
+    id: 1
+    clips:
+    - {fileID: 8300000, guid: 49d3c14cc591342d2b82aa17e1347329, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: FootstepWalk
+    id: 2
+    clips:
+    - {fileID: 8300000, guid: 7c578a98ede8e4d7188bd941b2210477, type: 3}
+    - {fileID: 8300000, guid: 241c4388b936b4cc58a5b5df189220af, type: 3}
+    - {fileID: 8300000, guid: 6736263ec00244537aef64d4af53cb18, type: 3}
+    - {fileID: 8300000, guid: 46347151f1a9b4846a794ae2544a029e, type: 3}
+    - {fileID: 8300000, guid: 1d687a9186bff4d3596017a41b44b847, type: 3}
+    volume: 0.5
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: FootstepRun
+    id: 3
+    clips:
+    - {fileID: 8300000, guid: 421915a23730e4816a4b04cb52f5c232, type: 3}
+    - {fileID: 8300000, guid: 5fbd06666a8ac4f4ea6241e7cc1442bd, type: 3}
+    - {fileID: 8300000, guid: 63b44beb46cac4b75a1250f0cac1dc69, type: 3}
+    - {fileID: 8300000, guid: 09c9c2dd3c2854240907fd683b1a3ee4, type: 3}
+    - {fileID: 8300000, guid: 742569851b9e24b299dd107c4961f069, type: 3}
+    volume: 0.5
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: PlayerJump
+    id: 4
+    clips:
+    - {fileID: 8300000, guid: 99da9d7aadb9e483fae50a4ba01f6bcb, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: PlayerDodge
+    id: 5
+    clips:
+    - {fileID: 8300000, guid: dee7186e35df0459a98ffcbb3afcdfb2, type: 3}
+    - {fileID: 8300000, guid: 66c657828511443009de3efae99d89e8, type: 3}
+    - {fileID: 8300000, guid: 13d2934ea5a404c35a192ae0f5d8ec72, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: ShieldBlock
+    id: 6
+    clips:
+    - {fileID: 8300000, guid: 298bf5219e78f4853b5579ac4c898297, type: 3}
+    - {fileID: 8300000, guid: 3bd4da396f6eb4e99ab7a5f0f0166168, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0.1
+    spatialBlend: 0
+  - name: OrbPickup
+    id: 7
+    clips:
+    - {fileID: 8300000, guid: 10cf5ed9b04b54badad15f56f8c347f1, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: LifeLost
+    id: 8
+    clips:
+    - {fileID: 8300000, guid: 34cbb0fcc7e5e413fa51ec3e1b264860, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: FurnitureCharge
+    id: 100
+    clips:
+    - {fileID: 8300000, guid: 3f33a5fb33de84194849092d66700df1, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: FurnitureHit
+    id: 101
+    clips:
+    - {fileID: 8300000, guid: c7533660fb0fb44de843f61812718a90, type: 3}
+    - {fileID: 8300000, guid: 61c4ded79015e4d00b7915db1eec80fb, type: 3}
+    - {fileID: 8300000, guid: 73dbc7da9b3ff4d61907c3bdf4174409, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: StickyMudEnter
+    id: 102
+    clips:
+    - {fileID: 8300000, guid: b2a533b1ad77c4f6e9d27da6dd0cb5d6, type: 3}
+    - {fileID: 8300000, guid: f04f38c71d0aa43e799e00359e96215d, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: FallingHazardDrop
+    id: 103
+    clips:
+    - {fileID: 8300000, guid: 96cf6056dedf74e51bcf2111a083eb9a, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: TrapSnap
+    id: 104
+    clips:
+    - {fileID: 8300000, guid: 2957813e89c9e469b9783f184eb21108, type: 3}
+    - {fileID: 8300000, guid: 896c3571816994af38a7cd3ae80b0857, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: ActiveEnemyHazard
+    id: 105
+    clips:
+    - {fileID: 8300000, guid: 04797d7d884e5465da98c61304c0b329, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostHaunt
+    id: 106
+    clips:
+    - {fileID: 8300000, guid: b722fdaa68cee43f5acb808047f3c60c, type: 3}
+    volume: 0.8
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: HazardDamageZone
+    id: 107
+    clips:
+    - {fileID: 8300000, guid: b589585b96ab84688abb242ab0002670, type: 3}
+    - {fileID: 8300000, guid: 9322e2e10c8dc42a2aa94d18cc992324, type: 3}
+    - {fileID: 8300000, guid: 3d94973e69360417a837d61bd2e9c256, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0.5
+    spatialBlend: 0
+  - name: HazardFireZone
+    id: 108
+    clips:
+    - {fileID: 8300000, guid: 156da903f4137492f9a855ce0c4bca05, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0.5
+    spatialBlend: 0
+  - name: GhostLungeWindup
+    id: 200
+    clips:
+    - {fileID: 8300000, guid: 7a166eb22601a421da2e52c62c475296, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostLungeHit
+    id: 201
+    clips:
+    - {fileID: 8300000, guid: a4081c3bae67f4f7f9569e79412baeaa, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostLungeDodged
+    id: 202
+    clips:
+    - {fileID: 8300000, guid: bdfa2dbf491d0488db9304f7db7158a8, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostNearby
+    id: 203
+    clips:
+    - {fileID: 8300000, guid: b722fdaa68cee43f5acb808047f3c60c, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 6
+    spatialBlend: 0
+  - name: GhostUIDisruption
+    id: 204
+    clips:
+    - {fileID: 8300000, guid: b9c3ee3a4034d46c693138695b0cc1a5, type: 3}
+    - {fileID: 8300000, guid: 17df850e468644c62b78736f5d4a034b, type: 3}
+    - {fileID: 8300000, guid: a47425d17595247a5929ea0cef2f1f31, type: 3}
+    - {fileID: 8300000, guid: d2c50d691bac04d7eb3d926919abd7fd, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostLightsOut
+    id: 205
+    clips:
+    - {fileID: 8300000, guid: a9f361ce665b74a738ca9cc50be98003, type: 3}
+    volume: 0.8
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostLightsOn
+    id: 206
+    clips:
+    - {fileID: 8300000, guid: c0a65fd0dc2e64b66a00a844277d537c, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostThrow
+    id: 207
+    clips:
+    - {fileID: 8300000, guid: a97904f3a00ff4de2b42b3b9a54750bf, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GhostProjectileHit
+    id: 208
+    clips:
+    - {fileID: 8300000, guid: cbe7b8e2e8758481f8aa2c99ceb683f8, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: CabinetOpen
+    id: 300
+    clips:
+    - {fileID: 8300000, guid: 498eaba021f404d658467edc93b3727f, type: 3}
+    - {fileID: 8300000, guid: 227e6f0ed644146538c585de184d3f95, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: KeyFound
+    id: 301
+    clips:
+    - {fileID: 8300000, guid: c5c9170499af84a7f80e6d2459e35220, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: KeyFlyToDoor
+    id: 302
+    clips:
+    - {fileID: 8300000, guid: 2e533f31f7cc74c1584f48733fc1d4be, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: DoorUnlock
+    id: 303
+    clips:
+    - {fileID: 8300000, guid: 2ca4be049a9184ba0bb966e5d3c95863, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: DoorLocked
+    id: 304
+    clips:
+    - {fileID: 8300000, guid: 8ad83d22a6ccf493699f2f295adfe6e1, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: BossHit
+    id: 400
+    clips:
+    - {fileID: 8300000, guid: 798d1f1de73f74beb8840524e3a2a317, type: 3}
+    - {fileID: 8300000, guid: 4a1e44a82e5244aed99c450319f8ab4b, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: BossDeath
+    id: 401
+    clips:
+    - {fileID: 8300000, guid: c2a16be066423462caf6ffd60735332e, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: LampLit
+    id: 402
+    clips:
+    - {fileID: 8300000, guid: 81d9d7ab8079b45259ca015af935f46c, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GustBlow
+    id: 403
+    clips:
+    - {fileID: 8300000, guid: a9f361ce665b74a738ca9cc50be98003, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: GalePull
+    id: 404
+    clips:
+    - {fileID: 8300000, guid: a9f361ce665b74a738ca9cc50be98003, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: BossFightStart
+    id: 405
+    clips:
+    - {fileID: 8300000, guid: 826a6760ab89f437fb4203bcab783c2b, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: WindVortex
+    id: 406
+    clips: []
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: LampSmoke
+    id: 407
+    clips: []
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: BossShrink
+    id: 408
+    clips: []
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: UIClick
+    id: 500
+    clips:
+    - {fileID: 8300000, guid: 79767d9266a6d427bad854b6ea2eba03, type: 3}
+    volume: 1
+    pitchVariance: 0.05
+    cooldown: 0
+    spatialBlend: 0
+  - name: UIHover
+    id: 501
+    clips:
+    - {fileID: 8300000, guid: a30ed1c10187b4093bb33f657d037a99, type: 3}
+    volume: 0.5
+    pitchVariance: 0.05
+    cooldown: 0.05
+    spatialBlend: 0
