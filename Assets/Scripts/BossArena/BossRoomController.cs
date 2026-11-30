@@ -14,12 +14,17 @@ public class BossRoomController : MonoBehaviour
     [SerializeField] private GhostAIController roamingGhost;
     [SerializeField] private BossFightGhost bossGhost;
     [SerializeField] private Transform bossCentre;
+    [SerializeField] private Transform playerStartPoint;
 
     [Header("Lamps")]
     [SerializeField] private BossLamp[] lamps;
 
     [Header("Atmosphere")]
     [SerializeField] private BossVignette vignette;
+
+    [Header("Objective")]
+    [SerializeField] private BossObjectiveUI objectiveUI;
+    [SerializeField] private float ghostHeightAboveCentre = 3f;
 
     [Header("Win")]
     [SerializeField] private BossWinSequence winSequence;
@@ -138,12 +143,21 @@ public class BossRoomController : MonoBehaviour
             originalInDarkness = sanity.isInDarkness;
         }
 
+        Vector3 hallCentre = bossCentre != null ? bossCentre.position : transform.position;
+        TeleportPlayer(playerStartPoint != null ? playerStartPoint.position : hallCentre);
+
         if (roamingGhost != null) roamingGhost.enabled = false;
 
         if (bossGhost != null)
         {
             bossGhost.enabled = true;
-            bossGhost.BeginFight(this, bossCentre != null ? bossCentre.position : transform.position);
+            bossGhost.BeginFight(this, hallCentre + Vector3.up * ghostHeightAboveCentre);
+        }
+
+        if (objectiveUI != null)
+        {
+            objectiveUI.Show();
+            objectiveUI.SetCount(0, LampCount);
         }
 
         if (vignette != null) vignette.FadeIn();
@@ -163,6 +177,8 @@ public class BossRoomController : MonoBehaviour
 
         bool gotBrighter = lit > LitLamps;
         LitLamps = lit;
+
+        if (objectiveUI != null) objectiveUI.SetCount(LitLamps, LampCount);
 
         if (gotBrighter)
             AudioManager.Play(Sfx.BossHit, bossGhost != null ? bossGhost.transform.position : transform.position);
@@ -210,6 +226,7 @@ public class BossRoomController : MonoBehaviour
         }
 
         if (vignette != null) vignette.FadeOut();
+        if (objectiveUI != null) objectiveUI.Hide();
 
         SetBlockers(false);
         AudioManager.RestoreDefaults();
@@ -217,6 +234,24 @@ public class BossRoomController : MonoBehaviour
 
         if (winSequence != null)
             winSequence.Play(bossGhost, lamps);
+    }
+
+    private void TeleportPlayer(Vector3 position)
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
+
+        Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+        if (rb != null)
+        {
+            rb.position = position;
+            rb.linearVelocity = Vector2.zero;
+        }
+        player.transform.position = new Vector3(position.x, position.y, player.transform.position.z);
+
+        Camera cam = Camera.main;
+        if (cam != null)
+            cam.transform.position = new Vector3(position.x, position.y, cam.transform.position.z);
     }
 
     private void SetBlockers(bool on)

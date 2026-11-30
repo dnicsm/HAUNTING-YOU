@@ -6,7 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Health Settings")]
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float defaultNormalDamage = 25f;
-    [SerializeField] private float damageMultiplier = 1.5f;
+    [SerializeField] private float damageMultiplier = 2f;
 
     [Header("Shield Reference")]
     [SerializeField] private PlayerOrbShield playerOrbShield;

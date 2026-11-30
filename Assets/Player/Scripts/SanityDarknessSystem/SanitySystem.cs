@@ -21,7 +21,6 @@ public class SanitySystem : MonoBehaviour
 
     [Header("Light from orbs")]
     public float noOrbDrainRate = 2f;
-    public int orbsForFullLight = 3;
     [SerializeField] private PlayerOrbShield orbShield;
 
     [Header("Environment")]
@@ -77,13 +76,14 @@ public class SanitySystem : MonoBehaviour
 
         float drain = 0f;
 
-        if (isInDarkness)
-            drain += darknessDrainRate;
+        bool hasLight = orbShield != null && orbShield.CurrentShield >= 1;
 
-        if (orbShield != null && orbsForFullLight > 0)
+        if (!hasLight)
         {
-            float missing = 1f - Mathf.Clamp01((float)orbShield.CurrentShield / orbsForFullLight);
-            drain += noOrbDrainRate * missing;
+            drain += noOrbDrainRate;
+
+            if (isInDarkness)
+                drain += darknessDrainRate;
         }
 
         if (ghostNearby)
