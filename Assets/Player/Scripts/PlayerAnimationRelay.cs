@@ -19,4 +19,9 @@ public class PlayerAnimationRelay : MonoBehaviour
     {
         playerController?.AnimationEvent_EndDodge();
     }
+
+    public void AnimationEvent_DeathFinished()
+    {
+        playerController?.AnimationEvent_DeathFinished();
+    }
 }

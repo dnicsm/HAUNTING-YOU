@@ -12,7 +12,7 @@ public class KeyFlyToDoor : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private float flyDuration = 0.7f;
     [SerializeField] private float startScale = 0.7f;
-    [SerializeField] private float endScale = 0.25f;
+    // [SerializeField] private float endScale = 0.25f;
 
     private Camera mainCamera;
     private Tween activeTween;
