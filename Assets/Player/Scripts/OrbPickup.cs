@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class OrbPickup : MonoBehaviour
@@ -15,7 +14,6 @@ public class OrbPickup : MonoBehaviour
 
         Debug.Log("Orb touched by: " + other.name);
 
-        // Find the shield script on the player or its parent
         PlayerOrbShield shield =
             other.GetComponentInParent<PlayerOrbShield>();
 
@@ -25,14 +23,12 @@ public class OrbPickup : MonoBehaviour
             return;
         }
 
-        // Check for available shield slots
         if (shield.IsShieldFull())
         {
             Debug.Log("Shield is full! Cannot collect orb.");
             return;
         }
 
-        // Collect orb
         if (shield.CollectOrb(shieldAmount))
         {
             collected = true;

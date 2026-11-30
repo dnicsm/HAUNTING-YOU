@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -110,7 +109,6 @@ public class FurnitureHazard : MonoBehaviour
         }
     }
 
-    // DETECTION
     private void CheckForPlayer()
     {
         float distance = Vector2.Distance(
@@ -124,16 +122,12 @@ public class FurnitureHazard : MonoBehaviour
         }
     }
 
-    // GHOST TRIGGER
-    // True when the furniture is resting and can be launched by the ghost.
     public bool CanBeTriggered =>
         currentState == HazardState.Idle &&
         player != null &&
         playerHealth != null &&
         !playerHealth.IsDead;
 
-    // Lets the ghost launch this furniture at the player from outside its
-    // detection radius. The charge, hit and return work exactly as normal.
     public void TriggerCharge()
     {
         if (!CanBeTriggered)
@@ -142,17 +136,13 @@ public class FurnitureHazard : MonoBehaviour
         StartCharge(limitDistance: false);
     }
 
-    // START CHARGE
     private void StartCharge(bool limitDistance = true)
     {
-        // Lock the player's current position
         chargeTarget = player.position;
 
-        // Calculate one fixed direction
         chargeDirection =
             (chargeTarget - rb.position).normalized;
 
-        // Limit how far the furniture can travel
         float distanceToPlayer =
             Vector2.Distance(rb.position, chargeTarget);
 
@@ -168,7 +158,6 @@ public class FurnitureHazard : MonoBehaviour
         AudioManager.Play(Sfx.FurnitureCharge, rb.position);
     }
 
-    // CHARGE
     private void ChargeForward()
     {
         if (playerHealth == null || playerHealth.IsDead)
@@ -185,7 +174,6 @@ public class FurnitureHazard : MonoBehaviour
 
         rb.MovePosition(nextPosition);
 
-        // Check whether the charge hits the player
         if (!hasHitPlayer)
         {
             float playerDistance = Vector2.Distance(
@@ -204,14 +192,12 @@ public class FurnitureHazard : MonoBehaviour
             }
         }
 
-        // Stop charging when the locked destination is reached
         if (Vector2.Distance(nextPosition, chargeTarget) <= 0.02f)
         {
             StartReturning();
         }
     }
 
-    // RETURN
     private void StartReturning()
     {
         rb.linearVelocity = Vector2.zero;
@@ -233,13 +219,11 @@ public class FurnitureHazard : MonoBehaviour
             rb.position = originalPosition;
             rb.linearVelocity = Vector2.zero;
 
-            // Start recharge only after reaching the original position
             rechargeTimer = rechargeDelay;
             currentState = HazardState.Cooldown;
         }
     }
 
-    // RECHARGE
     private void UpdateRecharge()
     {
         rechargeTimer -= Time.deltaTime;
@@ -251,7 +235,6 @@ public class FurnitureHazard : MonoBehaviour
         }
     }
 
-    // GIZMOS
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

@@ -3,10 +3,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Audio;
 
-// Central audio player. Call AudioManager.Play(Sfx.PlayerHurt) from anywhere.
-// Calls are safe even when no AudioManager is in the scene or a slot is empty.
-// Master volume is AudioListener.volume (set by the Options menu); this adds
-// a separate SFX volume on top, saved between sessions.
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -36,8 +32,6 @@ public class AudioManager : MonoBehaviour
     private float musicTarget, ambienceTarget;
     private Coroutine musicFade, ambienceFade;
 
-    // ---------- Static API ----------
-
     public static void Play(Sfx id) => Instance?.PlayInternal(id, null);
     public static void Play(Sfx id, Vector3 position) => Instance?.PlayInternal(id, position);
 
@@ -52,7 +46,6 @@ public class AudioManager : MonoBehaviour
         PlayAmbience(lib.defaultAmbience.clip, lib.defaultAmbience.volume);
     }
 
-    // Switch to the Sound Library's boss music. Call RestoreDefaults() when the fight ends.
     public static void PlayBossMusic()
     {
         if (Instance == null || Instance.library == null) return;
@@ -67,8 +60,6 @@ public class AudioManager : MonoBehaviour
         PlayerPrefs.Save();
         if (Instance != null) Instance.SfxVolume = value;
     }
-
-    // ---------- Music volume (Options > Music slider) ----------
 
     public const string MusicVolumeKey = "options.musicVolume";
 
@@ -91,8 +82,6 @@ public class AudioManager : MonoBehaviour
     public static float GetSfxVolume() =>
         Instance != null ? Instance.SfxVolume : PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
 
-    // ---------- Lifecycle ----------
-
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -111,8 +100,6 @@ public class AudioManager : MonoBehaviour
         ambienceSource = CreateSource("Ambience", ambienceGroup, true);
         ApplyMusicMute();
     }
-
-    // ---------- Music on/off (Options > BGM toggle) ----------
 
     public const string MusicEnabledKey = "options.musicEnabled";
 
@@ -147,11 +134,9 @@ public class AudioManager : MonoBehaviour
         src.playOnAwake = false;
         src.loop = loop;
         src.outputAudioMixerGroup = group;
-        src.ignoreListenerPause = true; // menu sounds still play while paused
+        src.ignoreListenerPause = true;
         return src;
     }
-
-    // ---------- SFX ----------
 
     private void PlayInternal(Sfx id, Vector3? position)
     {
@@ -179,7 +164,6 @@ public class AudioManager : MonoBehaviour
 
     private AudioSource NextVoice()
     {
-        // Prefer an idle voice; otherwise steal the oldest one.
         for (int i = 0; i < sfxPool.Count; i++)
         {
             var s = sfxPool[(nextVoice + i) % sfxPool.Count];
@@ -194,13 +178,11 @@ public class AudioManager : MonoBehaviour
         return stolen;
     }
 
-    // ---------- Music / ambience ----------
-
     private void Crossfade(bool music, AudioClip clip, float volume)
     {
         var src = music ? musicSource : ambienceSource;
         if (src == null) return;
-        float scaled = volume * MusicVolume; // Options > Music volume
+        float scaled = volume * MusicVolume;
         if (src.clip == clip && src.isPlaying)
         {
             if (music) musicTarget = volume; else ambienceTarget = volume;

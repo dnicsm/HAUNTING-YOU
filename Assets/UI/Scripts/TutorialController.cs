@@ -7,21 +7,16 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// First-time tutorial that runs in the yard where the player spawns.
-/// It ends when the player unlocks the front door with the key from the yard box.
-/// It only shows on the first play; Options > Replay Tutorial shows it again.
-/// </summary>
 public class TutorialController : MonoBehaviour
 {
     public const string CompletedKey = "tutorial.completed";
 
     public enum Completion
     {
-        PressNext,       // Info only: Next is available straight away.
-        PressAllKeys,    // Every key chip must be pressed at least once.
-        KeyCollected,    // KeyInventory has received a key.
-        DoorUnlocked,    // The tutorial door's collider has been switched off.
+        PressNext,
+        PressAllKeys,
+        KeyCollected,
+        DoorUnlocked,
     }
 
     [Serializable]
@@ -61,7 +56,6 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private Color dotDone = new Color(0.45f, 0.85f, 0.45f);
 
     [Header("Key chips")]
-    [Tooltip("Inactive template chip (Image + child TMP_Text). Copies are made for each step's keys.")]
     [SerializeField] private RectTransform keyChipTemplate;
     [SerializeField] private RectTransform keyChipContainer;
     [SerializeField] private Color chipIdle = new Color(0.18f, 0.18f, 0.2f);
@@ -75,7 +69,6 @@ public class TutorialController : MonoBehaviour
         public Sprite pressed;
     }
 
-    [Tooltip("Keyboard-key pictures. A chip whose key is listed shows the picture instead of a text label, and switches to the pressed picture once pressed.")]
     [SerializeField] private List<KeyIcon> keyIcons = new List<KeyIcon>();
 
     private KeyIcon FindIcon(KeyCode key)
@@ -97,17 +90,14 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private float endToastSeconds = 3f;
 
     [Header("Gameplay hooks")]
-    [Tooltip("Collider of the door that ends the tutorial. If empty, it is found by name at startup.")]
     [SerializeField] private Collider2D tutorialDoor;
     [SerializeField] private string tutorialDoorName = "fancy_mansion_room_door_tiles 1_9 (1)";
 
     [Header("Debug")]
-    [Tooltip("Show the tutorial even if it was completed before (editor testing).")]
     [SerializeField] private bool alwaysShowInEditor;
 
     public bool IsRunning { get; private set; }
 
-    // True while a "talking" step (Press Next) is open: the game is frozen so the player can read.
     public static bool FreezesTime { get; private set; }
 
     private void ApplyStepTime()
@@ -123,8 +113,6 @@ public class TutorialController : MonoBehaviour
     private bool keyCollected;
     private bool doorUnlocked;
     private Tween nextPulse;
-
-    // ---------- Lifecycle ----------
 
     private void Awake()
     {
@@ -148,9 +136,6 @@ public class TutorialController : MonoBehaviour
 
         if (tutorialDoor == null)
             Debug.LogWarning("[Tutorial] Tutorial door not found. The last step can be finished with Next.");
-
-        // The tutorial now starts when the title menu's Start is pressed
-        // (MainMenuUI calls BeginIfFirstTime), not as soon as the level loads.
     }
 
     private void OnDestroy()
@@ -175,7 +160,6 @@ public class TutorialController : MonoBehaviour
         if (!IsRunning || PauseMenuController.IsPaused)
             return;
 
-        // Track gameplay progress all the time, so doing things early still counts.
         if (KeyInventory.Instance != null && KeyInventory.Instance.KeyCount > 0)
             keyCollected = true;
         if (tutorialDoor != null && !tutorialDoor.enabled)
@@ -187,8 +171,6 @@ public class TutorialController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
             Next();
     }
-
-    // ---------- Flow ----------
 
     public void Begin()
     {
@@ -207,7 +189,6 @@ public class TutorialController : MonoBehaviour
 
         if (!CanAdvance())
         {
-            // Not done yet: shake the status line as feedback.
             if (statusText) statusText.rectTransform.DOShakeAnchorPos(0.3f, new Vector2(8f, 0f), 20).SetUpdate(true);
             return;
         }
@@ -235,8 +216,6 @@ public class TutorialController : MonoBehaviour
         Finish(skipped: true);
     }
 
-    /// <summary>Called by Options > Replay Tutorial. Reloads the scene with the tutorial on.</summary>
-    // Pause menu > Play Tutorial: start again from step 1 without reloading.
     public void Replay()
     {
         endToast?.DOKill();
@@ -283,8 +262,6 @@ public class TutorialController : MonoBehaviour
         DOVirtual.DelayedCall(endToastSeconds, () => UITweens.HidePanel(endToast), ignoreTimeScale: true);
     }
 
-    // ---------- Step display ----------
-
     private void ShowStep(int index, bool animate, int direction = 1)
     {
         current = Mathf.Clamp(index, 0, steps.Count - 1);
@@ -296,7 +273,6 @@ public class TutorialController : MonoBehaviour
             return;
         }
 
-        // Slide the old content out, swap text, slide the new content in.
         RectTransform rect = (RectTransform)stepContent.transform;
         stepContent.DOKill();
         rect.DOKill();
@@ -349,8 +325,6 @@ public class TutorialController : MonoBehaviour
         }
     }
 
-    // ---------- Key chips ----------
-
     private void BuildKeyChips(Step step)
     {
         foreach (var c in chips)
@@ -369,12 +343,11 @@ public class TutorialController : MonoBehaviour
             TMP_Text label = chip.GetComponentInChildren<TMP_Text>(true);
             if (label) label.text = key.label;
 
-            bool lit = stepDone[current]; // completed steps stay lit when revisited
+            bool lit = stepDone[current];
             KeyIcon icon = FindIcon(key.key);
 
             if (icon != null && image != null)
             {
-                // Picture of the key: keep its shape, no text, white tint.
                 image.sprite = lit && icon.pressed != null ? icon.pressed : icon.normal;
                 image.type = Image.Type.Simple;
                 image.preserveAspect = true;
@@ -425,8 +398,6 @@ public class TutorialController : MonoBehaviour
         }
     }
 
-    // ---------- Completion ----------
-
     private void CheckStepComplete()
     {
         if (stepDone[current]) return;
@@ -459,7 +430,6 @@ public class TutorialController : MonoBehaviour
         RefreshDoneState(animate: step.completion != Completion.PressNext);
         UpdateDots();
 
-        // The door is the end of the tutorial: finish on its own after a beat.
         if (step.completion == Completion.DoorUnlocked && current == steps.Count - 1 && tutorialDoor != null)
             DOVirtual.DelayedCall(1.5f, () => { if (IsRunning) Finish(skipped: false); }, ignoreTimeScale: true);
     }
@@ -517,12 +487,9 @@ public class TutorialController : MonoBehaviour
 
     private static void ClearSelection()
     {
-        // Stops Space/Enter from re-clicking the last pressed button.
         if (EventSystem.current != null)
             EventSystem.current.SetSelectedGameObject(null);
     }
-
-    // ---------- Default content ----------
 
     private static List<Step> DefaultSteps()
     {

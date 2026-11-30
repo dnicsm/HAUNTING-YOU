@@ -1,15 +1,10 @@
 using DG.Tweening;
 using UnityEngine;
 
-/// <summary>
-/// Shared DOTween helpers for menu panels. All tweens use unscaled time so
-/// they keep playing while the game is paused (Time.timeScale = 0).
-/// </summary>
 public static class UITweens
 {
     public const float PanelDuration = 0.25f;
 
-    /// <summary>Fade a panel in and slide it up slightly, then make it clickable.</summary>
     public static Sequence ShowPanel(CanvasGroup group, float slide = 30f)
     {
         if (group == null) return null;
@@ -33,7 +28,6 @@ public static class UITweens
         return seq;
     }
 
-    /// <summary>Fade a panel out, then hide it so it stops blocking clicks.</summary>
     public static Tween HidePanel(CanvasGroup group)
     {
         if (group == null) return null;
@@ -47,7 +41,6 @@ public static class UITweens
             .OnComplete(() => group.gameObject.SetActive(false));
     }
 
-    /// <summary>Hide instantly with no tween (used on startup).</summary>
     public static void HideImmediate(CanvasGroup group)
     {
         if (group == null) return;
@@ -59,7 +52,6 @@ public static class UITweens
         group.gameObject.SetActive(false);
     }
 
-    /// <summary>Small "pop" used for button presses and completed checks.</summary>
     public static Tween Pop(Transform target, float strength = 0.15f)
     {
         if (target == null) return null;

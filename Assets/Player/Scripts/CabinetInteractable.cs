@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -37,15 +36,12 @@ public class CabinetInteractable : MonoBehaviour
     [SerializeField] private float spinSpeed = 360f;
 
     [Header("Ghost Launch")]
-    [Tooltip("Seconds before the ghost can make this cabinet throw again.")]
     [SerializeField] private float ghostLaunchCooldown = 8f;
 
     public bool IsOpened { get; private set; }
 
     private float nextGhostLaunchTime;
 
-    // True when the ghost can make this cabinet throw its flying object.
-    // The cabinet stays closed, so its key/loot outcome is kept for the player.
     public bool CanGhostLaunch =>
         !IsOpened &&
         flyingObjectPrefab != null &&
@@ -119,7 +115,6 @@ public class CabinetInteractable : MonoBehaviour
         return CabinetOutcome.Attack;
     }
 
-    
     private void SpawnKey()
     {
         if (keyEffectPrefab == null)
@@ -161,7 +156,6 @@ public class CabinetInteractable : MonoBehaviour
         AudioManager.Play(Sfx.KeyFound, spawnPosition);
     }
 
-
     private void LaunchObject(Transform player)
     {
         if (flyingObjectPrefab == null)
@@ -180,7 +174,6 @@ public class CabinetInteractable : MonoBehaviour
             ? launchPoint.position
             : transform.position;
 
-        // Spawn the projectile slightly in front of the launch point.
         Vector2 direction =
             ((Vector2)player.position - (Vector2)spawnPosition).normalized;
 
@@ -205,22 +198,18 @@ public class CabinetInteractable : MonoBehaviour
             return;
         }
 
-        // Make sure the projectile starts moving from a clean state.
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
         rb.gravityScale = 0f;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.simulated = true;
 
-        // Launch straight at the player.
         Vector2 launchDirection = direction * launchSpeed;
 
         rb.linearVelocity = launchDirection;
 
-        // Give the projectile a visible spin.
         rb.angularVelocity = spinSpeed;
 
-        // Destroy it after a few seconds.
         Destroy(projectile, projectileLifetime);
 
         Debug.Log("Cabinet launched an object toward the player!");

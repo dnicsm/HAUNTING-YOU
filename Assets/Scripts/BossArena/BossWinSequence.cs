@@ -2,10 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Short cutscene after the last lamp is lit:
-// the player freezes, the camera glides to the ghost, the lamps flare,
-// the ghost shrinks away in the light, the camera glides back,
-// and the You Win screen appears.
 public class BossWinSequence : MonoBehaviour
 {
     [SerializeField] private WinScreen winScreen;
@@ -19,7 +15,6 @@ public class BossWinSequence : MonoBehaviour
 
     [Header("Light flare")]
     [SerializeField] private float lampFlare = 2.5f;
-    [Tooltip("Bright light that swells on the ghost while it shrinks.")]
     [SerializeField] private Color ghostLightColor = new Color(1f, 0.9f, 0.7f);
     [SerializeField] private float ghostLightIntensity = 3f;
     [SerializeField] private float ghostLightRadius = 6f;
@@ -40,7 +35,6 @@ public class BossWinSequence : MonoBehaviour
         Rigidbody2D rb = player != null ? player.GetComponent<Rigidbody2D>() : null;
         Camera cam = Camera.main;
 
-        // Freeze the player. Disabling the controller also stops its camera follow.
         if (controller != null) controller.enabled = false;
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
@@ -49,7 +43,6 @@ public class BossWinSequence : MonoBehaviour
             yield return Pan(cam.transform, ghost.transform.position, panToGhostSeconds);
             yield return new WaitForSeconds(holdBeforeShrink);
 
-            // Light swells on the ghost and the lamps flare while it shrinks.
             var lightGo = new GameObject("WinLight");
             lightGo.transform.position = ghost.transform.position;
             var light = lightGo.AddComponent<Light2D>();
@@ -65,7 +58,7 @@ public class BossWinSequence : MonoBehaviour
             {
                 t += Time.deltaTime;
                 float k = Mathf.Clamp01(t / shrinkSeconds);
-                float swell = Mathf.Sin(k * Mathf.PI); // up then back down
+                float swell = Mathf.Sin(k * Mathf.PI);
                 light.intensity = ghostLightIntensity * swell;
                 foreach (BossLamp lamp in lamps)
                     if (lamp != null) lamp.SetFlare(Mathf.Lerp(1f, lampFlare, swell));

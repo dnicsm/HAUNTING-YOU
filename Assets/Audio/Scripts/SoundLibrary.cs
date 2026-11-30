@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Holds one slot per Sfx event plus the default music and ambience.
-// Empty slots are silent, so clips can be dragged in at any time.
 [CreateAssetMenu(fileName = "SoundLibrary", menuName = "Audio/Sound Library")]
 public class SoundLibrary : ScriptableObject
 {
@@ -12,14 +10,10 @@ public class SoundLibrary : ScriptableObject
     {
         [HideInInspector] public string name;
         public Sfx id;
-        [Tooltip("One clip is picked at random each time. Leave empty for silence.")]
         public AudioClip[] clips = Array.Empty<AudioClip>();
         [Range(0f, 1f)] public float volume = 1f;
-        [Tooltip("Random pitch offset, e.g. 0.1 plays between 0.9 and 1.1.")]
         [Range(0f, 0.5f)] public float pitchVariance = 0.05f;
-        [Tooltip("Minimum seconds between plays of this sound (stops spam, e.g. footsteps).")]
         [Min(0f)] public float cooldown = 0f;
-        [Tooltip("0 = flat 2D, 1 = fully positional.")]
         [Range(0f, 1f)] public float spatialBlend = 0f;
     }
 
@@ -33,7 +27,6 @@ public class SoundLibrary : ScriptableObject
     [Header("Default background audio")]
     public LoopTrack defaultMusic = new LoopTrack();
     public LoopTrack defaultAmbience = new LoopTrack { volume = 0.5f };
-    [Tooltip("Played by AudioManager.PlayBossMusic() when the boss fight starts.")]
     public LoopTrack bossMusic = new LoopTrack();
 
     [Header("Sound effects (one slot per event)")]
@@ -57,7 +50,6 @@ public class SoundLibrary : ScriptableObject
 
     private void OnEnable() => lookup = null;
 
-    // Keeps exactly one slot for every Sfx value, adding new ones automatically.
     private void OnValidate() => SyncSlots();
 
     public void SyncSlots()

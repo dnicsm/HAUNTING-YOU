@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ProjectileDamage : MonoBehaviour
@@ -13,7 +12,6 @@ public class ProjectileDamage : MonoBehaviour
         TryHit(other);
     }
 
-    // The thrown objects use a solid (non-trigger) collider, so handle normal hits too.
     private void OnCollisionEnter2D(Collision2D collision)
     {
         TryHit(collision.collider);
@@ -27,7 +25,6 @@ public class ProjectileDamage : MonoBehaviour
         if (!other.CompareTag("Player"))
             return;
 
-        // Prefer IPlayerTarget so a dodge-roll avoids the hit.
         IPlayerTarget target = other.GetComponentInParent<IPlayerTarget>();
         PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
 

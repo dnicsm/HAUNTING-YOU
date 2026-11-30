@@ -2,8 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// A lamp in the boss hall. During the boss fight the player walks up to it
-// and presses E to light it. The boss's Extinguishing Gust can blow it out again.
 [RequireComponent(typeof(Collider2D))]
 public class BossLamp : MonoBehaviour
 {
@@ -23,7 +21,6 @@ public class BossLamp : MonoBehaviour
 
     public bool IsLit { get; private set; }
 
-    // Fired whenever this lamp is lit or blown out.
     public event Action<BossLamp> OnChanged;
 
     private bool interactable;
@@ -47,7 +44,6 @@ public class BossLamp : MonoBehaviour
             Light();
     }
 
-    // Hidden in the hall until the boss fight starts.
     public void SetVisible(bool visible)
     {
         if (lampSprite != null) lampSprite.enabled = visible;
@@ -56,7 +52,6 @@ public class BossLamp : MonoBehaviour
         if (!visible) { playerInRange = false; RefreshPrompt(); }
     }
 
-    // Lamps only accept input while the boss fight is running.
     public void SetInteractable(bool value)
     {
         interactable = value;
@@ -84,7 +79,6 @@ public class BossLamp : MonoBehaviour
         OnChanged?.Invoke(this);
     }
 
-    // Puts the lamp back to unlit without raising events (fight reset).
     public void ResetLamp()
     {
         IsLit = false;
@@ -92,7 +86,6 @@ public class BossLamp : MonoBehaviour
         RefreshPrompt();
     }
 
-    // Brightness multiplier used by the win cutscene (1 = normal).
     public void SetFlare(float multiplier)
     {
         if (lampLight != null)

@@ -2,14 +2,10 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Dark edges around the screen during the boss fight.
-// Builds its own soft radial texture, so it needs no image asset.
-// Put it on a full-screen RawImage on the HUD canvas.
 [RequireComponent(typeof(RawImage))]
 public class BossVignette : MonoBehaviour
 {
     [SerializeField] private Color tint = new Color(0.05f, 0f, 0.08f, 1f);
-    [Tooltip("How far in from the edges the darkness starts (0 = edges only, 1 = whole screen).")]
     [SerializeField, Range(0f, 1f)] private float innerRadius = 0.45f;
     [SerializeField, Range(0f, 1f)] private float maxAlpha = 0.85f;
     [SerializeField] private float fadeSeconds = 1.2f;
@@ -31,7 +27,6 @@ public class BossVignette : MonoBehaviour
     public void FadeIn() => FadeTo(maxAlpha);
     public void FadeOut() => FadeTo(0f);
 
-    // Brief stronger darkening, used when the Gust blows a lamp out.
     public void Pulse()
     {
         if (fadeRoutine != null) StopCoroutine(fadeRoutine);

@@ -2,10 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-// Gives the player a number of lives on top of their health.
-// When health hits 0 and a life is left, the player comes back on the spot
-// with full health and sanity, and the sprite flickers for a moment.
-// When the last life is gone, the Death Screen is shown.
 [RequireComponent(typeof(PlayerHealth))]
 public class PlayerLives : MonoBehaviour
 {
@@ -13,9 +9,7 @@ public class PlayerLives : MonoBehaviour
     [SerializeField, Min(1)] private int maxLives = 3;
 
     [Header("Revive")]
-    [Tooltip("Pause on the dead pose before coming back.")]
     [SerializeField, Min(0f)] private float reviveDelay = 0.6f;
-    [Tooltip("How long the sprite flickers (the player can't be hurt during it).")]
     [SerializeField, Min(0f)] private float flickerDuration = 1.5f;
     [SerializeField, Min(0.02f)] private float flickerInterval = 0.1f;
 
@@ -51,7 +45,6 @@ public class PlayerLives : MonoBehaviour
 
     private void HandleDied()
     {
-        // Only a real death (health at 0) costs a life.
         if (playerHealth.CurrentHealth > 0f)
             return;
 
@@ -65,7 +58,6 @@ public class PlayerLives : MonoBehaviour
         }
         else if (LivesLeft <= 0 && playerHealth.CurrentHealth <= 0f)
         {
-            // Game over: health is 0 and no lives are left.
             AudioManager.Play(Sfx.PlayerDeath, transform.position);
 
             if (deathScreen != null)

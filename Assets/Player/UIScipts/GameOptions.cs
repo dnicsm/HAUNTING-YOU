@@ -3,9 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Makes Nel's Options panel work: BGM on/off, SFX on/off, master volume and resolution.
-// Settings are saved and applied again the next time the game starts.
-// Opening and closing the panel is handled by MainMenuUI.
 public class GameOptions : MonoBehaviour
 {
     public const string MasterVolumeKey = "options.masterVolume";
@@ -125,14 +122,11 @@ public class GameOptions : MonoBehaviour
             masterVolumeValue.text = Mathf.RoundToInt(value * 100f).ToString();
     }
 
-    // ---------- Resolution ----------
-
     private void BuildResolutionList()
     {
         resolutions.Clear();
         var seen = new HashSet<string>();
 
-        // Unique width x height, largest first.
         Resolution[] all = Screen.resolutions;
         for (int i = all.Length - 1; i >= 0; i--)
         {

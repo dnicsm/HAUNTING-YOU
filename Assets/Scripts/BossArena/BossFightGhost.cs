@@ -1,12 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-// The roaming ghost's boss behaviour. Disabled until BossRoomController starts the fight.
-// It floats around the middle of the hall and cycles through three attacks:
-//   Furniture Barrage      - throws a spread of furniture at the player
-//   Gale Force Pull        - drags the player toward it for a moment
-//   Extinguishing Gust     - blows out one lit lamp and makes sanity drain fast
-// Every lamp the player lights makes it attack faster.
 public class BossFightGhost : MonoBehaviour
 {
     [Header("References")]
@@ -19,9 +13,7 @@ public class BossFightGhost : MonoBehaviour
     [SerializeField] private float driftSpeed = 0.6f;
 
     [Header("Pacing")]
-    [Tooltip("Pause between attacks at the start of the fight.")]
     [SerializeField] private float baseRestTime = 2.2f;
-    [Tooltip("Each lit lamp shortens pauses and windups by this fraction.")]
     [SerializeField, Range(0f, 0.2f)] private float speedUpPerLamp = 0.1f;
     [SerializeField] private float windupTime = 0.8f;
     [SerializeField] private Color windupColor = new Color(1f, 0.25f, 0.25f, 0.9f);
@@ -38,22 +30,17 @@ public class BossFightGhost : MonoBehaviour
 
     [Header("Gale Force Pull")]
     [SerializeField] private float pullDuration = 2f;
-    [Tooltip("How hard the player is pulled. Walking speed is 4, so the player can still fight it.")]
     [SerializeField] private float pullSpeed = 2.8f;
     [SerializeField] private float pullContactRadius = 1f;
     [SerializeField] private float pullContactDamage = 15f;
 
     [Header("Extinguishing Gust")]
     [SerializeField] private float gustWindupTime = 1.2f;
-    [Tooltip("How many lit lamps one Gust blows out.")]
     [SerializeField, Min(1)] private int lampsPerGust = 2;
 
     [Header("Getting faster over time")]
-    [Tooltip("Every this many seconds of fight, pauses between attacks get shorter...")]
     [SerializeField] private float speedUpInterval = 10f;
-    [Tooltip("...by this fraction.")]
     [SerializeField, Range(0f, 0.2f)] private float speedUpPerInterval = 0.03f;
-    [Tooltip("Pauses between attacks never get shorter than this.")]
     [SerializeField] private float minRestTime = 0.6f;
 
     [Header("Wind visuals")]
@@ -97,7 +84,6 @@ public class BossFightGhost : MonoBehaviour
         fightRoutine = StartCoroutine(FightLoop());
     }
 
-    // Stops every attack and freezes the ghost in place (start of the win cutscene).
     public void StopAttacks()
     {
         StopAllCoroutines();
@@ -111,7 +97,6 @@ public class BossFightGhost : MonoBehaviour
             Destroy(p.gameObject);
     }
 
-    // The ghost shrinks away in the light, then disappears.
     public IEnumerator ShrinkInLight(float seconds)
     {
         AudioManager.Play(Sfx.BossDeath, transform.position);
@@ -124,7 +109,6 @@ public class BossFightGhost : MonoBehaviour
             t += Time.deltaTime;
             float k = Mathf.Clamp01(t / seconds);
 
-            // Shudder while shrinking.
             float shake = (1f - k) * 0.08f;
             transform.localScale = startScale * Mathf.Lerp(1f, 0f, k * k) + new Vector3(Random.Range(-shake, shake), Random.Range(-shake, shake), 0f);
 
@@ -142,17 +126,14 @@ public class BossFightGhost : MonoBehaviour
 
     private float Pace => 1f / (1f + speedUpPerLamp * (room != null ? room.LitLamps : 0));
 
-    // Shrinks over the length of the fight.
     private float TimeFactor => Mathf.Pow(1f - speedUpPerInterval, fightTime / Mathf.Max(1f, speedUpInterval));
 
     private IEnumerator FightLoop()
     {
-        // Let a lunge that was already running finish first.
         while (lungeAttack != null && lungeAttack.IsLunging)
             yield return null;
         if (lungeAttack != null) lungeAttack.enabled = false;
 
-        // Fly to the middle of the hall.
         while (Vector2.Distance(transform.position, centre) > 0.1f)
         {
             transform.position = Vector2.MoveTowards(transform.position, centre, flyInSpeed * Time.deltaTime);
@@ -178,7 +159,6 @@ public class BossFightGhost : MonoBehaviour
         fightTime += Time.deltaTime;
         if (attacking) return;
 
-        // Gentle drift around the middle of the hall between attacks.
         driftTime += Time.deltaTime * driftSpeed;
         Vector3 target = centre + new Vector3(Mathf.Sin(driftTime) * driftRadius, Mathf.Sin(driftTime * 2f) * driftRadius * 0.4f, 0f);
         transform.position = Vector2.MoveTowards(transform.position, target, flyInSpeed * 0.5f * Time.deltaTime);
@@ -191,8 +171,6 @@ public class BossFightGhost : MonoBehaviour
         Vector2 toGhost = (Vector2)(transform.position - player.position);
         if (toGhost.sqrMagnitude < 0.01f) return;
 
-        // PlayerController decays external velocity at about 8 per second,
-        // so feeding it this much each step settles at roughly pullSpeed.
         playerController.ApplyExternalVelocity(toGhost.normalized * pullSpeed * 8f * Time.fixedDeltaTime);
     }
 
@@ -215,7 +193,6 @@ public class BossFightGhost : MonoBehaviour
         if (ghostSprite != null) ghostSprite.color = baseColor;
     }
 
-    // ATTACK 1: FURNITURE BARRAGE
     private IEnumerator FurnitureBarrage()
     {
         yield return Windup(windupTime * Pace);
@@ -245,7 +222,6 @@ public class BossFightGhost : MonoBehaviour
         attacking = false;
     }
 
-    // ATTACK 2: GALE FORCE PULL
     private IEnumerator GaleForcePull()
     {
         yield return Windup(windupTime * Pace);
@@ -277,7 +253,6 @@ public class BossFightGhost : MonoBehaviour
         attacking = false;
     }
 
-    // ATTACK 3: EXTINGUISHING GUST
     private IEnumerator ExtinguishingGust()
     {
         yield return Windup(gustWindupTime * Pace);

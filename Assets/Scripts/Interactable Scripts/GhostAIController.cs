@@ -7,33 +7,23 @@ public class GhostAIController : MonoBehaviour
 
     [Header("Roaming")]
     public Transform playerTransform;
-    [Tooltip("Speed while drifting between roam points.")]
     public float moveSpeed = 3.5f;
-    [Tooltip("The ghost roams between random points this far from the player.")]
     public float minRoamDistance = 5f;
     public float maxRoamDistance = 9f;
-    [Tooltip("If the ghost falls further behind than this, it speeds up to catch up.")]
     public float catchUpDistance = 12f;
     public float catchUpSpeed = 7f;
 
     [Header("Hazard Activation")]
-    [Tooltip("Only hazards at least this far inside the screen edge (0-0.25 of the view) can be triggered.")]
     [Range(0f, 0.25f)] public float hazardScreenInset = 0.05f;
     public float actionCooldown = 4f;
-    [Tooltip("Chance on each cooldown tick that the ghost triggers a hazard at all.")]
     [Range(0f, 1f)] public float hazardTriggerChance = 0.35f;
-    [Tooltip("Speed while flying over to a hazard.")]
     public float hazardFlySpeed = 7f;
-    [Tooltip("How long the ghost hovers at the hazard before triggering it.")]
     public float hoverTime = 0.4f;
     public float hazardArriveDistance = 0.5f;
-    [Tooltip("Give up on a hazard if the ghost can't reach it in this many seconds.")]
     public float maxHazardTravelTime = 5f;
 
     [Header("Lunge Attack")]
-    [Tooltip("Optional. Leave empty to use the GhostLungeAttack on this object.")]
     public GhostLungeAttack lungeAttack;
-    [Tooltip("Chance on each cooldown tick that the ghost lunges at the player.")]
     [Range(0f, 1f)] public float lungeChance = 0.35f;
 
     private IPlayerTarget playerTarget;
@@ -70,7 +60,6 @@ public class GhostAIController : MonoBehaviour
     {
         if (playerTransform == null) return;
 
-        // The lunge moves the ghost by itself, so pause everything else while it runs.
         if (lungeAttack != null && lungeAttack.IsLunging)
         {
             hasRoamOffset = false;
@@ -99,8 +88,6 @@ public class GhostAIController : MonoBehaviour
         }
     }
 
-    // ROAMING
-    // The roam point is stored as an offset from the player, so it moves with them.
     void Roam()
     {
         Vector2 playerPos = playerTransform.position;
@@ -145,7 +132,6 @@ public class GhostAIController : MonoBehaviour
         }
     }
 
-    // FLYING TO A HAZARD
     void FlyToHazard()
     {
         if (!IsHazardAvailable(targetHazard))
@@ -196,7 +182,6 @@ public class GhostAIController : MonoBehaviour
         state = GhostState.Roaming;
     }
 
-    // HAZARD SELECTION
     Component PickRandomHazard()
     {
         List<Component> validHazards = new List<Component>();
@@ -216,7 +201,6 @@ public class GhostAIController : MonoBehaviour
         {
             if (!IsHazardAvailable(hazard)) continue;
 
-            // Only hazards the player can see on screen.
             if (IsOnScreen(HazardPosition(hazard), hazardScreenInset))
                 results.Add(hazard);
         }
@@ -234,8 +218,6 @@ public class GhostAIController : MonoBehaviour
         return false;
     }
 
-    // True when a world position is inside the main camera's view,
-    // at least `inset` (fraction of the view) away from every edge.
     public static bool IsOnScreen(Vector2 worldPos, float inset = 0f)
     {
         Camera cam = Camera.main;
@@ -247,8 +229,6 @@ public class GhostAIController : MonoBehaviour
                vp.y >= inset && vp.y <= 1f - inset;
     }
 
-    // Some hazards (e.g. the cabinets) keep their Transform at the origin and only
-    // the collider/sprite sits in the room, so prefer those bounds for positions.
     static Vector2 HazardPosition(Component hazard)
     {
         Collider2D col = hazard.GetComponentInChildren<Collider2D>();

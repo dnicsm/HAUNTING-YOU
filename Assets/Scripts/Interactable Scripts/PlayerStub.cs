@@ -85,8 +85,6 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
         return best;
     }
 
-    // PlayerHealth only has TakeDamage(float), so bypassShield and isFire
-    // are accepted for interface compatibility but cannot change behavior.
     public void TakeDamage(float amount, bool bypassShield = false, bool isFire = false)
     {
         if (playerHealth == null || amount <= 0f) return;
@@ -94,14 +92,6 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
 
         playerHealth.TakeDamage(amount);
     }
-
-    // public void TakeContinuousDamage(float amount, bool bypassShield = false)
-    // {
-    //     if (playerHealth == null || amount <= 0f) return;
-    //     if (IsInvulnerable) return;
-
-    //     playerHealth.TakeDamageOverTime(amount, bypassShield);
-    // }
 
     public void TakeContinuousDamage(float amount, bool bypassShield = false)
     {
@@ -111,41 +101,15 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
         playerHealth.TakeDamage(amount);
     }
 
-    // public void BreakShield()
-    // {
-    //     if (playerHealth != null)
-    //         playerHealth.BreakShield();
-    // }
-
     public void BreakShield()
     {
-        // Orbs are the only shield now: breaking it empties them all.
         PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();
         if (orbs != null && orbs.CurrentShield > 0)
             orbs.UseShield(orbs.CurrentShield);
     }
 
-    // public bool AddShield(float amount)
-    // {
-    //     if (playerHealth == null || playerHealth.IsDead) return false;
-    //     if (playerHealth.CurrentShield >= playerHealth.MaxShield) return false;
-
-    //     playerHealth.AddShield(amount);
-    //     return true;
-    // }
-
-    // public bool RestoreHealth(float amount)
-    // {
-    //     if (playerHealth == null || playerHealth.IsDead) return false;
-    //     if (playerHealth.CurrentHealth >= playerHealth.MaxHealth) return false;
-
-    //     playerHealth.RestoreHealth(amount);
-    //     return true;
-    // }
-
     public bool AddShield(float amount)
     {
-        // Shield pickups now give one orb.
         if (playerHealth != null && playerHealth.IsDead) return false;
 
         PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();

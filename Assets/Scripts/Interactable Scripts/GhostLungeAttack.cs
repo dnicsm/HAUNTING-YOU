@@ -1,24 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>
-/// A dodgeable ghost attack. The ghost stops and flashes as a warning, locks onto
-/// where the player is standing, then dashes there. It only hurts the player if it
-/// reaches them while they are not dodging. GhostAIController decides when to lunge.
-/// </summary>
 public class GhostLungeAttack : MonoBehaviour
 {
     [Header("Range")]
-    [Tooltip("The ghost only lunges when the player is within this distance.")]
     public float maxLungeRange = 10f;
-    [Tooltip("The ghost must be this far inside the screen edge (0-0.25 of the view) to lunge, so the warning flash is visible.")]
     [Range(0f, 0.25f)] public float onScreenInset = 0.08f;
 
     [Header("Timing")]
-    [Tooltip("Warning time before the dash. Longer = easier to dodge.")]
     public float windupTime = 0.6f;
     public float lungeSpeed = 14f;
-    [Tooltip("How far past the locked target the ghost keeps flying.")]
     public float overshoot = 1f;
     public float recoverTime = 0.5f;
 
@@ -59,11 +50,9 @@ public class GhostLungeAttack : MonoBehaviour
         AudioManager.Play(Sfx.GhostLungeWindup, transform.position);
         Color originalColor = ghostSprite != null ? ghostSprite.color : Color.white;
 
-        // 1. Wind-up: hold still and flash so the player can react.
         float t = 0f;
         while (t < windupTime)
         {
-            // If the player walks away and the ghost leaves the screen, call the attack off.
             if (!GhostAIController.IsOnScreen(transform.position, onScreenInset))
             {
                 Debug.Log("[Ghost] Lunge cancelled: ghost went off screen.");
@@ -80,13 +69,11 @@ public class GhostLungeAttack : MonoBehaviour
         }
         if (ghostSprite != null) ghostSprite.color = warningColor;
 
-        // 2. Lock onto where the player is standing right now.
         Vector2 start = transform.position;
         Vector2 locked = player != null ? (Vector2)player.position : start;
         Vector2 dir = (locked - start).normalized;
         Vector2 end = locked + dir * overshoot;
 
-        // 3. Dash. A hit only counts once, and dodging through the ghost uses it up.
         bool resolved = false;
         while ((Vector2)transform.position != end)
         {
@@ -114,7 +101,6 @@ public class GhostLungeAttack : MonoBehaviour
 
         if (!resolved) Debug.Log("[Ghost] Lunge missed.");
 
-        // 4. Recover before following again.
         if (ghostSprite != null) ghostSprite.color = originalColor;
         yield return new WaitForSeconds(recoverTime);
 

@@ -1,22 +1,17 @@
 using UnityEngine;
 
-// Renamed from IContainer (it's a class, not an interface).
-// In the Unity Project window, rename IContainer.cs to Container.cs so the .meta/GUID
-// (and existing scene references) are kept, then replace its contents with this file.
 public class Container : Interactable
 {
     [Header("Container Settings")]
-    public string rewardItem;          // e.g., "Lamp", "Kitchen Key", "Bedroom Key"
-    public string requiredItem;        // Leave blank unless needed (e.g., "Dirty Gloves")
-    public bool isTrapped;             // True for trapped Living Hall drawers
+    public string rewardItem;
+    public string requiredItem;
+    public bool isTrapped;
     public float trapDamage = 20f;
-    public bool resetPlayerOnFail;     // True for Poisonous Food without gloves
+    public bool resetPlayerOnFail;
     public Transform failTeleportPoint;
 
     [Header("Behaviour")]
-    [Tooltip("Seconds before a failed attempt (missing item) can hurt the player again.")]
     public float failCooldown = 1.5f;
-    [Tooltip("If true, a trapped container still gives its reward after springing the trap.")]
     public bool trapStillGivesReward = true;
 
     private bool isSearched = false;
@@ -30,11 +25,10 @@ public class Container : Interactable
             return;
         }
 
-        // Check if a specific item is needed (e.g., Dirty Gloves for Poisonous Food)
         if (!string.IsNullOrEmpty(requiredItem) && !player.HasItem(requiredItem))
         {
             if (Time.time < lastFailTime + failCooldown)
-                return; // no spam-damage from mashing E
+                return;
 
             lastFailTime = Time.time;
             Debug.Log($"Failed! Missing: {requiredItem}");

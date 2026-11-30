@@ -4,21 +4,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Lets the ghost mess with the HUD for a few seconds while it is close:
-//   Scramble - elements shake and the bars / numbers show random wrong values
-//   Hide     - elements fade out, flicker back briefly, fade out again
-//   Glitch   - elements jerk sideways and flash red / cyan
-// Everything snaps back to the real values afterwards.
 public class GhostUIDisruptor : MonoBehaviour
 {
     public enum Effect { Scramble, Hide, Glitch }
 
     [Header("HUD elements to disrupt")]
-    [Tooltip("Every HUD element: health, sanity, stamina, orbs, keys, hearts...")]
     public RectTransform[] targets;
-    [Tooltip("Bar fills that show fake values during Scramble.")]
     public Image[] scrambleFills;
-    [Tooltip("Number texts that show fake values during Scramble.")]
     public TMP_Text[] scrambleTexts;
 
     [Header("When it happens")]
@@ -51,7 +43,6 @@ public class GhostUIDisruptor : MonoBehaviour
     private float scrambleTimer;
     private float[] fakeFillValues;
 
-    // Saved state so everything can be put back exactly.
     private class Saved
     {
         public RectTransform rt;
@@ -146,12 +137,11 @@ public class GhostUIDisruptor : MonoBehaviour
                             {
                                 if (s.graphics[i] == null) continue;
                                 Color c = jump ? tint : s.colors[i];
-                                c.a = s.graphics[i].color.a; // keep the HUD's own fades
+                                c.a = s.graphics[i].color.a;
                                 s.graphics[i].color = c;
                             }
                         }
                         break;
-
                 }
             }
 
@@ -163,7 +153,6 @@ public class GhostUIDisruptor : MonoBehaviour
         IsDisrupting = false;
     }
 
-    // Fade out, two quick flickers back, fade back in at the end.
     private static float HideAlpha(float k)
     {
         if (k < 0.15f) return 1f - k / 0.15f;
@@ -172,7 +161,6 @@ public class GhostUIDisruptor : MonoBehaviour
         return 0f;
     }
 
-    // Scramble shows fake numbers after the HUD has drawn its real ones this frame.
     private void LateUpdate()
     {
         if (!IsDisrupting || currentEffect != Effect.Scramble) return;
@@ -203,8 +191,6 @@ public class GhostUIDisruptor : MonoBehaviour
             CanvasGroup group = rt.GetComponent<CanvasGroup>();
             if (group == null) group = rt.gameObject.AddComponent<CanvasGroup>();
 
-            // Skip dark placeholder labels (e.g. a button's unused "Button" text)
-            // so tinting doesn't make them suddenly visible.
             var picked = new List<Graphic>();
             foreach (Graphic g in rt.GetComponentsInChildren<Graphic>(true))
             {
@@ -254,7 +240,6 @@ public class GhostUIDisruptor : MonoBehaviour
             }
         }
 
-        // Put the real numbers back (keys can't change mid-effect, but be safe).
         if (scrambleTexts != null)
             for (int i = 0; i < scrambleTexts.Length && i < savedTexts.Count; i++)
                 if (scrambleTexts[i] != null && savedTexts[i] != null) scrambleTexts[i].text = savedTexts[i];

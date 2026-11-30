@@ -2,15 +2,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Simple game-over panel with a single Respawn button.
-// Respawn reloads the level from the start (the player is back in the garden)
-// and marks the tutorial as done so it never plays again.
 public class DeathScreen : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private Button respawnButton;
 
-    [Tooltip("Scene to reload. Leave empty to reload the current scene.")]
     [SerializeField] private string sceneToLoad = "";
 
     public bool IsShowing => panel != null && panel.activeSelf;
@@ -42,8 +38,8 @@ public class DeathScreen : MonoBehaviour
         Time.timeScale = 1f;
         AudioListener.pause = false;
         DG.Tweening.DOTween.KillAll();
-        AudioManager.RestoreDefaults(); // drop the boss music if it was playing
-        MainMenuUI.SkipMenuOnNextLoad = true; // respawn straight into the garden
+        AudioManager.RestoreDefaults();
+        MainMenuUI.SkipMenuOnNextLoad = true;
 
         string scene = string.IsNullOrEmpty(sceneToLoad)
             ? SceneManager.GetActiveScene().name

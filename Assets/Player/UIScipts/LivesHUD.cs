@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Shows the player's lives as hearts on the HUD (Nel's heart_full / heart_empty icons).
 public class LivesHUD : MonoBehaviour
 {
     [SerializeField] private PlayerLives playerLives;

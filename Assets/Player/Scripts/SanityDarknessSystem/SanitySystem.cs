@@ -20,9 +20,7 @@ public class SanitySystem : MonoBehaviour
     [Min(0f)] public float healthDrainRateWhenSanityDepleted = 2f;
 
     [Header("Light from orbs")]
-    [Tooltip("Your light comes from shield orbs. With no orbs sanity drains this fast (like darkness)...")]
     public float noOrbDrainRate = 2f;
-    [Tooltip("...each orb reduces it, and at this many orbs there's no drain at all.")]
     public int orbsForFullLight = 3;
     [SerializeField] private PlayerOrbShield orbShield;
 
@@ -68,7 +66,6 @@ public class SanitySystem : MonoBehaviour
 
     void HandleSanity()
     {
-        // Once sanity reaches zero, keep draining health even while the Shield Orb is active.
         if (currentSanity <= 0f)
         {
             OnSanityDepleted();
@@ -83,7 +80,6 @@ public class SanitySystem : MonoBehaviour
         if (isInDarkness)
             drain += darknessDrainRate;
 
-        // Low light from too few orbs drains sanity too.
         if (orbShield != null && orbsForFullLight > 0)
         {
             float missing = 1f - Mathf.Clamp01((float)orbShield.CurrentShield / orbsForFullLight);
@@ -153,7 +149,6 @@ public class SanitySystem : MonoBehaviour
             sanityBar.value = currentSanity;
         }
 
-        // Nel's game HUD sanity bar.
         if (GameHUD.Instance != null)
             GameHUD.Instance.SetSanity(currentSanity, maxSanity);
     }

@@ -1,8 +1,5 @@
 using UnityEngine;
 
-// Put on the Player (next to PlayerController / PlayerHealth).
-// Plays player sounds by watching existing state, so the player scripts
-// themselves don't need any audio code.
 public class PlayerAudio : MonoBehaviour
 {
     [SerializeField] private PlayerController controller;
@@ -12,7 +9,6 @@ public class PlayerAudio : MonoBehaviour
     [Header("Footsteps")]
     [SerializeField, Min(0.05f)] private float walkStepInterval = 0.45f;
     [SerializeField, Min(0.05f)] private float runStepInterval = 0.28f;
-    [Tooltip("Player must move faster than this (units/sec) for footsteps.")]
     [SerializeField, Min(0f)] private float minStepSpeed = 0.1f;
 
     private Rigidbody2D rb;
@@ -76,7 +72,6 @@ public class PlayerAudio : MonoBehaviour
 
     private void WatchShields()
     {
-        // Orb shield: going up = orb picked up, going down = orb used to block.
         if (orbShield != null)
         {
             int orbs = orbShield.CurrentShield;

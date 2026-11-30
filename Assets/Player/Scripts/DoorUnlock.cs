@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using TMPro;
@@ -39,7 +38,6 @@ public class DoorUnlock : MonoBehaviour
         }
     }
 
-    
     private void TryUnlockDoor()
     {
         if (isUnlocking || isUnlocked)
@@ -101,7 +99,6 @@ public class DoorUnlock : MonoBehaviour
 
         Debug.Log("Door unlocked!");
     }
-
 
     public void PlayerEnteredRange()
     {

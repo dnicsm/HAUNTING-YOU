@@ -1,21 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-// Turns the hall into the boss room.
-//
-// The hall is a normal room until every door in the house has been unlocked.
-// After that, the next time the player walks into the hall the fight starts:
-// every exit is blocked, the roaming ghost becomes the boss, and the player
-// has to light all the lamps to win. Put this on a trigger that covers the hall floor.
 [RequireComponent(typeof(Collider2D))]
 public class BossRoomController : MonoBehaviour
 {
     [Header("Unlock condition")]
-    [Tooltip("Every door in the house. The fight is armed once all of them are unlocked.")]
     [SerializeField] private DoorUnlock[] doors;
 
     [Header("Lock-in")]
-    [Tooltip("Invisible walls across every exit of the hall. Off until the fight starts.")]
     [SerializeField] private Collider2D[] exitBlockers;
 
     [Header("Boss")]
@@ -33,14 +25,11 @@ public class BossRoomController : MonoBehaviour
     [SerializeField] private BossWinSequence winSequence;
 
     [Header("Sanity during the fight")]
-    [Tooltip("Sanity drain per second while the hall is dark (fewer lamps lit = darker).")]
     [SerializeField] private float drainPerUnlitLamp = 0.6f;
-    [Tooltip("Extra drain multiplier for a few seconds after an Extinguishing Gust.")]
     [SerializeField] private float gustDrainMultiplier = 4f;
     [SerializeField] private float gustDrainSeconds = 3f;
 
     [Header("Debug")]
-    [Tooltip("Editor testing only: treat every door as unlocked.")]
     [SerializeField] private bool debugAllDoorsOpen = false;
 
     public bool FightStarted { get; private set; }
@@ -89,8 +78,6 @@ public class BossRoomController : MonoBehaviour
         if (!FightStarted || FightCompleted || sanity == null)
             return;
 
-        // The hall gets darker (and drains sanity faster) the fewer lamps are lit,
-        // and much faster for a moment after a Gust.
         if (gustTimer > 0f) gustTimer -= Time.deltaTime;
 
         int unlit = LampCount - LitLamps;
@@ -109,9 +96,6 @@ public class BossRoomController : MonoBehaviour
         if (playerCollider != null ? other != playerCollider : !other.CompareTag("Player"))
             return;
 
-        // Only an entry that happens after the last door was opened starts the fight,
-        // so the player who opens the last door while standing in the hall
-        // has to step out and come back in.
         if (AllDoorsOpen())
             StartFight();
     }
@@ -125,7 +109,6 @@ public class BossRoomController : MonoBehaviour
         {
             if (door == null) continue;
 
-            // DoorUnlock switches its own collider off once it is unlocked.
             Collider2D doorCollider = door.GetComponent<Collider2D>();
             if (doorCollider != null && doorCollider.enabled)
                 return false;
@@ -188,14 +171,12 @@ public class BossRoomController : MonoBehaviour
             CompleteFight();
     }
 
-    // Called by the boss when an Extinguishing Gust lands.
     public void OnGust()
     {
         gustTimer = gustDrainSeconds;
         if (vignette != null) vignette.Pulse();
     }
 
-    // Blows out up to `count` random lit lamps. Returns the lamps it blew out.
     public System.Collections.Generic.List<BossLamp> ExtinguishRandomLamps(int count)
     {
         var lit = new System.Collections.Generic.List<BossLamp>();

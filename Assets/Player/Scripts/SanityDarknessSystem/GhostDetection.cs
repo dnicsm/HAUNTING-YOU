@@ -1,9 +1,5 @@
-
 using UnityEngine;
 
-// Put on the ghost. While the player is within detectionRadius,
-// SanitySystem drains faster. Uses a distance check instead of a trigger
-// collider so the ghost doesn't set off orbs, mud or other trigger pickups.
 public class GhostDetection : MonoBehaviour
 {
     public SanitySystem playerSanity;

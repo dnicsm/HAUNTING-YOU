@@ -2,15 +2,11 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// "Ghost defeated / You WIN" panel with a single Main Menu button.
-// There is no main menu scene yet, so the button restarts the level from
-// the garden (tutorial skipped). Set sceneToLoad once a menu scene exists.
 public class WinScreen : MonoBehaviour
 {
     [SerializeField] private GameObject panel;
     [SerializeField] private Button mainMenuButton;
 
-    [Tooltip("Scene the Main Menu button loads. Leave empty to restart the current scene.")]
     [SerializeField] private string sceneToLoad = "";
 
     public bool IsShowing => panel != null && panel.activeSelf;

@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class ActiveEnemyHazard : MonoBehaviour
 {
-    // Charging (Possessed Doll, Rocking Horse) is handled by FurnitureHazard, and
-    // projectiles (Flying Knife) by FlyingObject / ProjectileDamage in Assets/Player/Scripts.
-    // Values are pinned so objects already set up in scenes keep their type.
     public enum EntityType { FireplacePush = 0, BoilingWater = 2, Candelabra = 5 }
     public EntityType entityType;
 

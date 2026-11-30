@@ -10,7 +10,6 @@ public class FallingHazard : Interactable
     public float fallGravityScale = 2.5f;
 
     [Header("Colliders")]
-    [Tooltip("Trigger collider (on a child with FallingHazardTriggerZone) for the walk-under check.")]
     [SerializeField] private Collider2D triggerZone;
 
     public bool IsAvailable => !hasFallen;

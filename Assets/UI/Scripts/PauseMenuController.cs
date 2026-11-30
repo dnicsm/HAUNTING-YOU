@@ -4,10 +4,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>
-/// Esc opens and closes the pause menu. While paused, time is frozen,
-/// audio is paused and the player's input scripts are switched off.
-/// </summary>
 public class PauseMenuController : MonoBehaviour
 {
     public static bool IsPaused { get; private set; }
@@ -24,26 +20,20 @@ public class PauseMenuController : MonoBehaviour
 
     [Header("Play Tutorial")]
     [SerializeField] private TutorialController tutorial;
-    [Tooltip("Not available while the boss fight is on (the exits are locked).")]
     [SerializeField] private BossRoomController bossRoom;
 
     [Header("Other menus in this scene")]
-    [Tooltip("Nel's title menu; its Options panel is the game's only Options menu.")]
     [SerializeField] private MainMenuUI mainMenu;
-    [Tooltip("Extra buttons that open the pause menu (e.g. the HUD gear).")]
     [SerializeField] private Button[] openPauseButtons;
 
     [Header("Input")]
     [SerializeField] private KeyCode pauseKey = KeyCode.Escape;
 
-    [Tooltip("Scripts (by class name) that read keyboard input directly. They are disabled while paused so keys like E or Space do nothing.")]
     [SerializeField] private string[] scriptsToBlockWhilePaused =
     {
         "PlayerController",
         "PlayerInteractor",
         "DoorUnlock",
-        // PlayerStub is left out on purpose: its OnDisable clears slip and
-        // inverted-controls effects, so pausing would cancel them.
     };
 
     private readonly List<Behaviour> blockedScripts = new List<Behaviour>();
@@ -53,7 +43,6 @@ public class PauseMenuController : MonoBehaviour
 
     private void Start()
     {
-        // Where the player starts the level (the garden).
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
         {
@@ -80,7 +69,6 @@ public class PauseMenuController : MonoBehaviour
 
     private void OnDestroy()
     {
-        // Never leave the game frozen if this object goes away (scene change).
         if (IsPaused)
         {
             Time.timeScale = 1f;
@@ -94,7 +82,6 @@ public class PauseMenuController : MonoBehaviour
         if (!Input.GetKeyDown(pauseKey))
             return;
 
-        // Esc first closes Options if it is open on top of the pause menu.
         if (IsPaused && mainMenu != null && mainMenu.IsOptionsOpen)
         {
             mainMenu.CloseOptions();
@@ -109,7 +96,6 @@ public class PauseMenuController : MonoBehaviour
     {
         if (IsPaused) return;
 
-        // Not over the title menu, the death/win screens or a cutscene freeze.
         if (MainMenuUI.IsMenuOpen) return;
         if (Time.timeScale == 0f && !TutorialController.FreezesTime) return;
 
@@ -143,7 +129,6 @@ public class PauseMenuController : MonoBehaviour
 
     public void Restart()
     {
-        // Restart the level from the garden, skipping the title menu.
         MainMenuUI.SkipMenuOnNextLoad = true;
         ReloadLevel();
     }
@@ -151,8 +136,6 @@ public class PauseMenuController : MonoBehaviour
     private bool BossFightRunning() =>
         bossRoom != null && bossRoom.FightStarted && !bossRoom.FightCompleted;
 
-    // Unpause, move the player back to the garden and start the tutorial from step 1.
-    // Keys, doors and everything else stay as they are.
     public void PlayTutorial()
     {
         if (BossFightRunning()) return;
@@ -187,7 +170,6 @@ public class PauseMenuController : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
-        // Reloading this same scene resets the level and shows the title menu.
         ReloadLevel();
     }
 

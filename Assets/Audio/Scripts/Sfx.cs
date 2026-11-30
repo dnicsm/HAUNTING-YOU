@@ -1,8 +1,5 @@
-// Every sound-effect event in the game. Values are explicit so that
-// adding or reordering entries never breaks slots already filled in the Sound Library.
 public enum Sfx
 {
-    // Player
     PlayerHurt = 0,
     PlayerDeath = 1,
     FootstepWalk = 2,
@@ -13,7 +10,6 @@ public enum Sfx
     OrbPickup = 7,
     LifeLost = 8,
 
-    // Hazards
     FurnitureCharge = 100,
     FurnitureHit = 101,
     StickyMudEnter = 102,
@@ -24,7 +20,6 @@ public enum Sfx
     HazardDamageZone = 107,
     HazardFireZone = 108,
 
-    // Ghost
     GhostLungeWindup = 200,
     GhostLungeHit = 201,
     GhostLungeDodged = 202,
@@ -35,14 +30,12 @@ public enum Sfx
     GhostThrow = 207,
     GhostProjectileHit = 208,
 
-    // World
     CabinetOpen = 300,
     KeyFound = 301,
     KeyFlyToDoor = 302,
     DoorUnlock = 303,
     DoorLocked = 304,
 
-    // Boss
     BossHit = 400,
     BossDeath = 401,
     LampLit = 402,
@@ -53,7 +46,6 @@ public enum Sfx
     LampSmoke = 407,
     BossShrink = 408,
 
-    // Menus
     UIClick = 500,
     UIHover = 501,
 }

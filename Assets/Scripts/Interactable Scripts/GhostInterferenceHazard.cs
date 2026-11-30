@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class GhostInterferenceHazard : MonoBehaviour
 {
-    // The Wardrobe's thrown object is handled by CabinetInteractable in Assets/Player/Scripts.
     public enum InterferenceType { HangingLamp, SlammingDoor, VanityMirror, Wardrobe, JackInTheBox }
     public InterferenceType type;
 

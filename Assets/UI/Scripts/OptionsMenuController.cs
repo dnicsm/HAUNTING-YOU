@@ -6,14 +6,6 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
-/// <summary>
-/// Options panel: master volume, brightness (gamma), resolution and fullscreen.
-/// Settings are saved in PlayerPrefs and applied on startup, even if the panel
-/// is never opened.
-///
-/// Master volume: AudioListener.volume (0..1), PlayerPrefs key "options.masterVolume".
-/// SFX volume: AudioManager.SetSfxVolume (0..1), PlayerPrefs key "options.sfxVolume".
-/// </summary>
 public class OptionsMenuController : MonoBehaviour
 {
     public const string MasterVolumeKey = "options.masterVolume";
@@ -37,9 +29,7 @@ public class OptionsMenuController : MonoBehaviour
     [SerializeField] private Button backButton;
 
     [Header("Brightness")]
-    [Tooltip("Global Volume whose Lift Gamma Gain override is driven by the brightness slider.")]
     [SerializeField] private Volume brightnessVolume;
-    [Tooltip("Gamma offset at slider min / max. 0 is neutral.")]
     [SerializeField] private float minGamma = -0.5f;
     [SerializeField] private float maxGamma = 0.5f;
 
@@ -70,16 +60,12 @@ public class OptionsMenuController : MonoBehaviour
 
     private void Start()
     {
-        // Brightness needs post-processing on the main camera. Turn it on at
-        // runtime so the gameplay scene doesn't have to be edited.
         if (Camera.main != null &&
             Camera.main.TryGetComponent(out UniversalAdditionalCameraData cameraData))
         {
             cameraData.renderPostProcessing = true;
         }
     }
-
-    // ---------- Open / close ----------
 
     public void Open(Action onClosed = null)
     {
@@ -112,8 +98,6 @@ public class OptionsMenuController : MonoBehaviour
         UITweens.HideImmediate(optionsPanel);
     }
 
-    // ---------- Settings ----------
-
     private void LoadAndApply()
     {
         float volume = PlayerPrefs.GetFloat(MasterVolumeKey, 1f);
@@ -132,8 +116,6 @@ public class OptionsMenuController : MonoBehaviour
         ApplyMasterVolume(volume);
         ShowSfxVolume(sfxVolume);
         ApplyBrightness(brightness);
-        // Resolution and fullscreen are left as the player last set them; the
-        // OS/player settings already restore those between launches.
     }
 
     public void SetMasterVolume(float value)
@@ -198,13 +180,10 @@ public class OptionsMenuController : MonoBehaviour
         else TutorialController.ResetCompletion();
     }
 
-    // ---------- Setup ----------
-
     private void SetupBrightness()
     {
         if (brightnessVolume == null) return;
 
-        // volume.profile makes a runtime copy so the profile asset isn't changed.
         VolumeProfile profile = brightnessVolume.profile;
         if (!profile.TryGet(out liftGammaGain))
             liftGammaGain = profile.Add<LiftGammaGain>(true);
@@ -217,7 +196,6 @@ public class OptionsMenuController : MonoBehaviour
         resolutions.Clear();
         var seen = new HashSet<string>();
 
-        // Unique width x height, largest first.
         Resolution[] all = Screen.resolutions;
         for (int i = all.Length - 1; i >= 0; i--)
         {

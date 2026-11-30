@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Added automatically by UIButtonSounds; plays hover/click sounds for one UI control.
 public class UISoundRelay : MonoBehaviour,
     IPointerEnterHandler, ISelectHandler, IPointerClickHandler, ISubmitHandler
 {

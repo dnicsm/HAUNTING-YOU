@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class TrapHazard : MonoBehaviour
 {
-    // Mud is handled by StickyMud in Assets/Player/Scripts.
-    // Values are pinned so objects already set up in scenes keep their behaviour.
     public enum HazardBehavior { StandardDamage = 0, ShatterGlass = 2, CollapseFloor = 3 }
     public HazardBehavior behavior;
 

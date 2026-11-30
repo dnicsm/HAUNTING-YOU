@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerHUDConnector : MonoBehaviour
@@ -55,7 +54,6 @@ public class PlayerHUDConnector : MonoBehaviour
         }
     }
 
-    // Call this from your Sanity system whenever sanity changes.
     public void SetSanity(float current, float maximum)
     {
         currentSanity = Mathf.Clamp(current, 0f, maximum);

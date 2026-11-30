@@ -3,11 +3,11 @@ using UnityEngine;
 public class IContainer : Interactable
 {
     [Header("Container Settings")]
-    public string rewardItem;          // e.g., "Lamp", "Kitchen Key", "Bedroom Key"
-    public string requiredItem;        // Leave blank unless needed (e.g., "Dirty Gloves")
-    public bool isTrapped;             // True for trapped Living Hall drawers
+    public string rewardItem;
+    public string requiredItem;
+    public bool isTrapped;
     public float trapDamage = 20f;
-    public bool resetPlayerOnFail;     // True for Poisonous Food without gloves
+    public bool resetPlayerOnFail;
     public Transform failTeleportPoint;
 
     private bool isSearched = false;
