@@ -97,10 +97,14 @@ public class CabinetInteractable : MonoBehaviour
         return CabinetOutcome.Attack;
     }
 
+    
     private void SpawnKey()
     {
         if (keyEffectPrefab == null)
+        {
+            Debug.LogWarning("Key effect prefab is not assigned!", this);
             return;
+        }
 
         Vector3 spawnPosition = keySpawnPoint != null
             ? keySpawnPoint.position
@@ -112,12 +116,27 @@ public class CabinetInteractable : MonoBehaviour
             Quaternion.identity
         );
 
-        KeyFlyAnimation animation =
+        KeyFlyAnimation keyAnimation =
             key.GetComponent<KeyFlyAnimation>();
 
-        if (animation != null)
-            animation.Play(spawnPosition);
+        if (keyAnimation != null)
+        {
+            keyAnimation.Play(spawnPosition);
+        }
+        else
+        {
+            Debug.LogWarning(
+                "Key effect prefab is missing KeyFlyAnimation!",
+                key
+            );
+
+            if (KeyInventory.Instance != null)
+                KeyInventory.Instance.AddKey();
+
+            Destroy(key);
+        }
     }
+
 
     private void LaunchObject(Transform player)
     {

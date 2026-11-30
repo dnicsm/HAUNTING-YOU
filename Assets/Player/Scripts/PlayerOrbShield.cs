@@ -1,6 +1,5 @@
 
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 
 public class PlayerOrbShield : MonoBehaviour
@@ -9,20 +8,10 @@ public class PlayerOrbShield : MonoBehaviour
     [SerializeField] private int maxShield = 5;
     [SerializeField] private int currentShield = 0;
 
-    [Header("Shield UI")]
-    [SerializeField] private Slider shieldSlider;
-    [SerializeField] private Image[] shieldOrbs;
-
-    [Header("Orb Sprites")]
-    [SerializeField] private Sprite emptyOrb;
-    [SerializeField] private Sprite filledOrb;
-
     [Header("Player Light")]
     [SerializeField] private Light2D playerLight;
-
     [SerializeField] private float baseIntensity = 1f;
     [SerializeField] private float maxIntensity = 3f;
-
     [SerializeField] private float baseRadius = 3f;
     [SerializeField] private float maxRadius = 7f;
 
@@ -32,24 +21,15 @@ public class PlayerOrbShield : MonoBehaviour
     private void Start()
     {
         currentShield = Mathf.Clamp(currentShield, 0, maxShield);
-
-        if (shieldSlider != null)
-        {
-            shieldSlider.minValue = 0;
-            shieldSlider.maxValue = maxShield;
-            shieldSlider.wholeNumbers = true;
-            shieldSlider.interactable = false;
-        }
-
-        UpdateShieldUI();
         UpdatePlayerLight();
     }
 
-    // Collect an orb
     public bool CollectOrb(int amount = 1)
     {
-        if (currentShield >= maxShield)
+        if (amount <= 0 || IsShieldFull())
             return false;
+
+        int previousShield = currentShield;
 
         currentShield = Mathf.Clamp(
             currentShield + amount,
@@ -57,21 +37,17 @@ public class PlayerOrbShield : MonoBehaviour
             maxShield
         );
 
-        UpdateShieldUI();
         UpdatePlayerLight();
 
-        return true;
+        return currentShield > previousShield;
     }
 
-    // Lose shield when damaged
     public bool UseShield(int amount = 1)
     {
-        if (currentShield < amount)
+        if (amount <= 0 || currentShield < amount)
             return false;
 
         currentShield -= amount;
-
-        UpdateShieldUI();
         UpdatePlayerLight();
 
         return true;
@@ -80,24 +56,6 @@ public class PlayerOrbShield : MonoBehaviour
     public bool IsShieldFull()
     {
         return currentShield >= maxShield;
-    }
-
-    private void UpdateShieldUI()
-    {
-        if (shieldSlider != null)
-            shieldSlider.value = currentShield;
-
-        if (shieldOrbs != null)
-        {
-            for (int i = 0; i < shieldOrbs.Length; i++)
-            {
-                if (shieldOrbs[i] == null)
-                    continue;
-
-                shieldOrbs[i].sprite =
-                    i < currentShield ? filledOrb : emptyOrb;
-            }
-        }
     }
 
     private void UpdatePlayerLight()

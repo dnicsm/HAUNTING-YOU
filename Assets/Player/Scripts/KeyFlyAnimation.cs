@@ -1,95 +1,134 @@
 
-using System.Collections;
 using UnityEngine;
+using DG.Tweening;
 
 public class KeyFlyAnimation : MonoBehaviour
 {
-    [Header("HUD Target")]
-    [SerializeField] private RectTransform keyHUDTarget;
-
-    [Header("Animation")]
+    [Header("Pop Animation")]
     [SerializeField] private float popHeight = 0.6f;
     [SerializeField] private float popDuration = 0.25f;
+
+    [Header("Fly Animation")]
     [SerializeField] private float flyDuration = 0.7f;
+    [SerializeField] private float endScale = 0.35f;
 
     private Camera mainCamera;
-    private Canvas canvas;
+    private Sequence keySequence;
+    private bool hasStarted;
 
     private void Awake()
     {
         mainCamera = Camera.main;
-        canvas = keyHUDTarget.GetComponentInParent<Canvas>();
     }
 
     public void Play(Vector3 worldStartPosition)
     {
-        StartCoroutine(AnimateKey(worldStartPosition));
+        if (hasStarted)
+            return;
+
+        hasStarted = true;
+
+        if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        if (mainCamera == null)
+        {
+            Debug.LogWarning("KeyFlyAnimation: Main Camera not found.", this);
+            FinishWithoutAnimation();
+            return;
+        }
+
+        if (KeyHUDReferences.Instance == null ||
+            KeyHUDReferences.Instance.KeyTarget == null)
+        {
+            Debug.LogWarning("KeyFlyAnimation: Key HUD target is not assigned.", this);
+            FinishWithoutAnimation();
+            return;
+        }
+
+        transform.position = worldStartPosition;
+
+        Vector3 popPosition = worldStartPosition +
+                              Vector3.up * popHeight;
+
+        Vector3 targetScreenPosition =
+            RectTransformUtility.WorldToScreenPoint(
+                GetCanvasCamera(KeyHUDReferences.Instance.KeyTarget),
+                KeyHUDReferences.Instance.KeyTarget.position
+            );
+
+        float cameraDistance = Mathf.Abs(
+            mainCamera.transform.position.z - worldStartPosition.z
+        );
+
+        Vector3 targetWorldPosition = mainCamera.ScreenToWorldPoint(
+            new Vector3(
+                targetScreenPosition.x,
+                targetScreenPosition.y,
+                cameraDistance
+            )
+        );
+
+        targetWorldPosition.z = worldStartPosition.z;
+
+        Vector3 originalScale = transform.localScale;
+
+        keySequence?.Kill();
+
+        keySequence = DOTween.Sequence();
+
+        keySequence.Append(
+            transform.DOMove(popPosition, popDuration)
+                .SetEase(Ease.OutBack)
+        );
+
+        keySequence.Join(
+            transform.DOScale(originalScale * 1.25f, popDuration)
+                .SetEase(Ease.OutBack)
+        );
+
+        keySequence.Append(
+            transform.DOMove(targetWorldPosition, flyDuration)
+                .SetEase(Ease.InCubic)
+        );
+
+        keySequence.Join(
+            transform.DOScale(originalScale * endScale, flyDuration)
+                .SetEase(Ease.InCubic)
+        );
+
+        keySequence.OnComplete(() =>
+        {
+            if (KeyInventory.Instance != null)
+                KeyInventory.Instance.AddKey();
+
+            Destroy(gameObject);
+        });
     }
 
-    private IEnumerator AnimateKey(Vector3 startPosition)
+    private Camera GetCanvasCamera(RectTransform target)
     {
-        Vector3 popTarget = startPosition +
-                            Vector3.up * popHeight;
+        Canvas canvas = target.GetComponentInParent<Canvas>();
 
-        float timer = 0f;
+        if (canvas == null)
+            return null;
 
-        while (timer < popDuration)
-        {
-            timer += Time.deltaTime;
+        if (canvas.renderMode == RenderMode.ScreenSpaceOverlay)
+            return null;
 
-            transform.position = Vector3.Lerp(
-                startPosition,
-                popTarget,
-                Mathf.Clamp01(timer / popDuration)
-            );
+        return canvas.worldCamera;
+    }
 
-            yield return null;
-        }
-
-        transform.position = popTarget;
-
-        Vector3 startScreen =
-            mainCamera.WorldToScreenPoint(transform.position);
-
-        Vector3 targetScreen =
-            RectTransformUtility.WorldToScreenPoint(
-                canvas.renderMode == RenderMode.ScreenSpaceOverlay
-                    ? null
-                    : canvas.worldCamera,
-                keyHUDTarget.position
-            );
-
-        float flyTimer = 0f;
-
-        while (flyTimer < flyDuration)
-        {
-            flyTimer += Time.deltaTime;
-
-            float t = Mathf.Clamp01(flyTimer / flyDuration);
-
-            Vector3 screenPosition = Vector3.Lerp(
-                startScreen,
-                targetScreen,
-                t
-            );
-
-            Vector3 worldPosition =
-                mainCamera.ScreenToWorldPoint(
-                    new Vector3(
-                        screenPosition.x,
-                        screenPosition.y,
-                        Mathf.Abs(mainCamera.transform.position.z -
-                                  transform.position.z)
-                    )
-                );
-
-            transform.position = worldPosition;
-
-            yield return null;
-        }
-
-        KeyInventory.Instance.AddKey();
+    private void FinishWithoutAnimation()
+    {
+        if (KeyInventory.Instance != null)
+            KeyInventory.Instance.AddKey();
 
         Destroy(gameObject);
+    }
+
+    private void OnDestroy()
+    {
+        keySequence?.Kill();
     }
 }

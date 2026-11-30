@@ -15,6 +15,7 @@ public class PlayerHealth : MonoBehaviour
     [field: SerializeField] public float CurrentShield { get; private set; }
 
     public bool IsDead => CurrentHealth <= 0f;
+    public float MaxHealth => maxHealth;
 
     public event Action OnHurt;
     public event Action OnDied;
