@@ -1,10 +1,12 @@
+
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(PlayerHealth))]
+[RequireComponent(typeof(Collider2D))]
 public class PlayerController : MonoBehaviour
 {
-    public enum State { Normal, Jumping, Dodging, Hurt, Burning, Dead }
+    public enum State { Normal, Jumping, Dodging, Dead }
 
     [Header("Movement")]
     [SerializeField] private float walkSpeed = 4f;
@@ -29,13 +31,28 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float staminaRegenRate = 15f;
     [SerializeField] private float staminaRegenDelay = 1.2f;
 
+
+    [Header("Sticky Mud")]
+    [SerializeField] private float mudWalkSpeed = 1f;
+    [SerializeField] private float mudRunSpeed = 1.5f;
+
+    private bool isInStickyMud = false;
+
+
+
     [field: SerializeField] public float CurrentStamina { get; private set; }
 
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
+    [SerializeField] private Collider2D playerCollider;
     [SerializeField] private Animator animator;
     [SerializeField] private Transform playerVisual;
     [SerializeField] private PlayerHealth playerHealth;
+
+    [Header("Camera Follow")]
+    [SerializeField] private Transform cameraTransform;
+    [SerializeField] private float cameraSmoothSpeed = 5f;
+    [SerializeField] private Vector3 cameraOffset = new Vector3(0f, 0f, -10f);
 
     [Header("State (Read-Only Debug)")]
     [field: SerializeField] public State CurrentState { get; private set; } = State.Normal;
@@ -72,9 +89,23 @@ public class PlayerController : MonoBehaviour
     private static readonly int IsDodgingHash = Animator.StringToHash("IsDodging");
     private static readonly int DodgeXHash = Animator.StringToHash("DodgeX");
     private static readonly int DodgeYHash = Animator.StringToHash("DodgeY");
-    private static readonly int IsHurtHash = Animator.StringToHash("IsHurt");
-    private static readonly int IsBurningHash = Animator.StringToHash("IsBurning");
     private static readonly int IsDeadHash = Animator.StringToHash("IsDead");
+
+
+    private void LateUpdate()
+    {
+        if (cameraTransform == null)
+            return;
+
+        Vector3 targetPosition = transform.position + cameraOffset;
+
+        cameraTransform.position = Vector3.Lerp(
+            cameraTransform.position,
+            targetPosition,
+            cameraSmoothSpeed * Time.deltaTime
+        );
+    }
+
 
     private void OnValidate()
     {
@@ -92,6 +123,7 @@ public class PlayerController : MonoBehaviour
         staminaRegenDelay = Mathf.Max(0f, staminaRegenDelay);
     }
 
+
     private void Awake()
     {
         if (rb == null)
@@ -100,9 +132,13 @@ public class PlayerController : MonoBehaviour
         if (playerHealth == null)
             playerHealth = GetComponent<PlayerHealth>();
 
+        if (playerCollider == null)
+            playerCollider = GetComponent<Collider2D>();
+
         if (playerVisual != null)
         {
             originalVisualPosition = playerVisual.localPosition;
+
             if (animator == null)
                 animator = playerVisual.GetComponent<Animator>();
         }
@@ -110,42 +146,38 @@ public class PlayerController : MonoBehaviour
         CurrentStamina = maxStamina;
         activeMoveSpeed = walkSpeed;
 
+        playerCollider.enabled = true;
+        playerCollider.isTrigger = false;
+
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
     }
 
+
     private void OnEnable()
     {
         if (playerHealth != null)
         {
-            playerHealth.OnHurt += HandleHurt;
-            playerHealth.OnBurned += HandleBurned;
             playerHealth.OnDied += HandleDied;
-            playerHealth.OnRevived += HandleRevived;
         }
     }
+
 
     private void OnDisable()
     {
         if (playerHealth != null)
         {
-            playerHealth.OnHurt -= HandleHurt;
-            playerHealth.OnBurned -= HandleBurned;
             playerHealth.OnDied -= HandleDied;
-            playerHealth.OnRevived -= HandleRevived;
         }
     }
+
 
     private void Update()
     {
         if (CurrentState == State.Dead)
-        {
-            if (Input.GetKeyDown(KeyCode.R) && playerHealth != null)
-                playerHealth.TryRevive();
             return;
-        }
 
         HandleInput();
         UpdateJumpState();
@@ -154,6 +186,23 @@ public class PlayerController : MonoBehaviour
         UpdateAnimations();
     }
 
+    public void SetStickyMud(bool inMud)
+    {
+        isInStickyMud = inMud;
+
+        if (inMud)
+        {
+            activeMoveSpeed = mudWalkSpeed;
+        }
+        else
+        {
+            activeMoveSpeed = IsRunning ? runSpeed : walkSpeed;
+        }
+    }
+
+
+
+    
     private void FixedUpdate()
     {
         Vector2 velocity;
@@ -162,10 +211,12 @@ public class PlayerController : MonoBehaviour
             case State.Dodging:
                 velocity = dodgeDirection * dodgeSpeed;
                 break;
+
             case State.Normal:
             case State.Jumping:
                 velocity = moveInput * activeMoveSpeed * SlipMultiplier;
                 break;
+
             default:
                 velocity = Vector2.zero;
                 break;
@@ -185,11 +236,12 @@ public class PlayerController : MonoBehaviour
         externalVelocity += velocity;
     }
 
+
+
+
     private void HandleInput()
     {
-        if (CurrentState == State.Hurt ||
-            CurrentState == State.Burning ||
-            CurrentState == State.Dodging)
+        if (CurrentState == State.Dodging)
         {
             moveInput = Vector2.zero;
             IsRunning = false;
@@ -223,15 +275,24 @@ public class PlayerController : MonoBehaviour
         {
             IsRunning = true;
             activeMoveSpeed = runSpeed;
+
             CurrentStamina = Mathf.Max(
                 0f,
-                CurrentStamina - runStaminaCost * Time.deltaTime);
+                CurrentStamina - runStaminaCost * Time.deltaTime
+            );
+
             staminaRegenTimer = staminaRegenDelay;
         }
         else
         {
             IsRunning = false;
             activeMoveSpeed = walkSpeed;
+        }
+
+        // Apply sticky mud movement speed.
+        if (isInStickyMud)
+        {
+            activeMoveSpeed = IsRunning ? mudRunSpeed : mudWalkSpeed;
         }
 
         if (CurrentState == State.Normal)
@@ -243,28 +304,8 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
     // HEALTH EVENT HANDLERS
-    private void HandleHurt()
-    {
-        EnterDamageState(State.Hurt, IsHurtHash);
-    }
-
-    private void HandleBurned()
-    {
-        EnterDamageState(State.Burning, IsBurningHash);
-    }
-
-    private void EnterDamageState(State damageState, int animationHash)
-    {
-        CurrentState = damageState;
-        moveInput = Vector2.zero;
-        IsRunning = false;
-        jumpTimer = 0f;
-        dodgeTimer = 0f;
-        rb.linearVelocity = Vector2.zero;
-        ClearActionAnimationFlags();
-        SetAnimBool(animationHash, true);
-    }
 
     private void HandleDied()
     {
@@ -282,21 +323,9 @@ public class PlayerController : MonoBehaviour
         SetAnimBool(IsDeadHash, true);
     }
 
-    private void HandleRevived()
-    {
-        CurrentStamina = maxStamina;
-        staminaRegenTimer = 0f;
-        moveInput = Vector2.zero;
-        IsRunning = false;
-        activeMoveSpeed = walkSpeed;
-        CurrentState = State.Normal;
-        rb.linearVelocity = Vector2.zero;
-
-        ClearActionAnimationFlags();
-        SetAnimBool(IsDeadHash, false);
-    }
 
     // STAMINA
+
     private void UpdateStamina()
     {
         if (staminaRegenTimer > 0f)
@@ -311,9 +340,11 @@ public class PlayerController : MonoBehaviour
         {
             CurrentStamina = Mathf.Min(
                 CurrentStamina + staminaRegenRate * Time.deltaTime,
-                maxStamina);
+                maxStamina
+            );
         }
     }
+
 
     public bool UseStamina(float amount)
     {
@@ -322,8 +353,10 @@ public class PlayerController : MonoBehaviour
 
         CurrentStamina -= amount;
         staminaRegenTimer = staminaRegenDelay;
+
         return true;
     }
+
 
     public void RestoreStamina(float amount)
     {
@@ -333,7 +366,9 @@ public class PlayerController : MonoBehaviour
         CurrentStamina = Mathf.Min(CurrentStamina + amount, maxStamina);
     }
 
+
     // JUMP
+
     public void StartJump()
     {
         if (IsBusy || !UseStamina(jumpStaminaCost))
@@ -341,8 +376,10 @@ public class PlayerController : MonoBehaviour
 
         CurrentState = State.Jumping;
         jumpTimer = 0f;
+
         SetAnimBool(IsJumpingHash, true);
     }
+
 
     private void UpdateJumpState()
     {
@@ -350,9 +387,11 @@ public class PlayerController : MonoBehaviour
             return;
 
         jumpTimer += Time.deltaTime;
+
         if (jumpTimer >= jumpDuration)
             AnimationEvent_EndJump();
     }
+
 
     public void AnimationEvent_EndJump()
     {
@@ -361,10 +400,13 @@ public class PlayerController : MonoBehaviour
 
         jumpTimer = 0f;
         CurrentState = State.Normal;
+
         SetAnimBool(IsJumpingHash, false);
     }
 
+
     // DODGE
+
     public void StartDodge()
     {
         if (IsBusy || Time.time < lastDodgeTime + dodgeCooldown)
@@ -374,7 +416,11 @@ public class PlayerController : MonoBehaviour
             return;
 
         lastDodgeTime = Time.time;
-        dodgeDirection = moveInput != Vector2.zero ? moveInput : facingDirection;
+
+        dodgeDirection = moveInput != Vector2.zero
+            ? moveInput
+            : facingDirection;
+
         CurrentState = State.Dodging;
         dodgeTimer = 0f;
         IsRunning = false;
@@ -387,15 +433,18 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
     private void UpdateDodgeState()
     {
         if (CurrentState != State.Dodging)
             return;
 
         dodgeTimer += Time.deltaTime;
+
         if (dodgeTimer >= dodgeDuration)
             AnimationEvent_EndDodge();
     }
+
 
     public void AnimationEvent_EndDodge()
     {
@@ -405,30 +454,13 @@ public class PlayerController : MonoBehaviour
         dodgeTimer = 0f;
         CurrentState = State.Normal;
         rb.linearVelocity = Vector2.zero;
+
         SetAnimBool(IsDodgingHash, false);
     }
 
-    // DAMAGE ANIMATION EVENTS
-    public void AnimationEvent_EndHurt()
-    {
-        EndDamageState(State.Hurt, IsHurtHash);
-    }
-
-    public void AnimationEvent_EndBurn()
-    {
-        EndDamageState(State.Burning, IsBurningHash);
-    }
-
-    private void EndDamageState(State state, int animationHash)
-    {
-        if (CurrentState != state)
-            return;
-
-        CurrentState = State.Normal;
-        SetAnimBool(animationHash, false);
-    }
 
     // ANIMATION HELPERS
+
     private void UpdateAnimations()
     {
         if (animator == null)
@@ -442,15 +474,15 @@ public class PlayerController : MonoBehaviour
         animator.SetBool(IsRunningHash, IsRunning);
     }
 
+
     private void ClearActionAnimationFlags()
     {
         SetAnimBool(IsJumpingHash, false);
         SetAnimBool(IsDodgingHash, false);
-        SetAnimBool(IsHurtHash, false);
-        SetAnimBool(IsBurningHash, false);
         SetAnimBool(IsRunningHash, false);
         SetAnimBool(IsMovingHash, false);
     }
+
 
     private void SetAnimBool(int parameterHash, bool value)
     {
