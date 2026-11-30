@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 00c8a2da1bc4c0b4798517918af7620c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5115305893067650222
+    second: fancy_mansion_room_door_tiles 1_0
+  - first:
+      213: -7528190218209790268
+    second: fancy_mansion_room_door_tiles 1_1
+  - first:
+      213: 8355560893304708918
+    second: fancy_mansion_room_door_tiles 1_2
+  - first:
+      213: 4442683944863181382
+    second: fancy_mansion_room_door_tiles 1_3
+  - first:
+      213: 8781426216929953042
+    second: fancy_mansion_room_door_tiles 1_4
+  - first:
+      213: -4887009346052364321
+    second: fancy_mansion_room_door_tiles 1_5
+  - first:
+      213: -4778595984637318140
+    second: fancy_mansion_room_door_tiles 1_6
+  - first:
+      213: -9140326740424898210
+    second: fancy_mansion_room_door_tiles 1_7
+  - first:
+      213: 1993324942014270649
+    second: fancy_mansion_room_door_tiles 1_8
+  - first:
+      213: -3600308771856194053
+    second: fancy_mansion_room_door_tiles 1_9
+  - first:
+      213: 1922948778953321833
+    second: fancy_mansion_room_door_tiles 1_10
+  - first:
+      213: 3636561384006595353
+    second: fancy_mansion_room_door_tiles 1_11
+  - first:
+      213: 2236697072464620111
+    second: fancy_mansion_room_door_tiles 1_12
+  - first:
+      213: -7526290108512346806
+    second: fancy_mansion_room_door_tiles 1_13
+  - first:
+      213: -6445221713793340206
+    second: fancy_mansion_room_door_tiles 1_14
+  - first:
+      213: 8206046563042159734
+    second: fancy_mansion_room_door_tiles 1_15
+  - first:
+      213: 3512859932075695226
+    second: fancy_mansion_room_door_tiles 1_16
+  - first:
+      213: 4121477741690517424
+    second: fancy_mansion_room_door_tiles 1_17
+  - first:
+      213: -6316338581276922054
+    second: fancy_mansion_room_door_tiles 1_18
+  - first:
+      213: 6255780296775703546
+    second: fancy_mansion_room_door_tiles 1_19
+  - first:
+      213: -6869792569469196844
+    second: fancy_mansion_room_door_tiles 1_20
+  - first:
+      213: 9179345068105598814
+    second: fancy_mansion_room_door_tiles 1_21
+  - first:
+      213: -7750406270749962611
+    second: fancy_mansion_room_door_tiles 1_22
+  - first:
+      213: 5475097378053779818
+    second: fancy_mansion_room_door_tiles 1_23
+  - first:
+      213: -6872560729404366272
+    second: fancy_mansion_room_door_tiles 1_24
+  - first:
+      213: -5770425943888626962
+    second: fancy_mansion_room_door_tiles 1_25
+  - first:
+      213: -4656095877508996582
+    second: fancy_mansion_room_door_tiles 1_26
+  - first:
+      213: -3756510575025282554
+    second: fancy_mansion_room_door_tiles 1_27
+  - first:
+      213: 82639599644634179
+    second: fancy_mansion_room_door_tiles 1_28
+  - first:
+      213: 4103162076736247482
+    second: fancy_mansion_room_door_tiles 1_29
+  - first:
+      213: 8210638322754277843
+    second: fancy_mansion_room_door_tiles 1_30
+  - first:
+      213: -2148790428327410155
+    second: fancy_mansion_room_door_tiles 1_31
+  - first:
+      213: 1375814238662883841
+    second: fancy_mansion_room_door_tiles 1_32
+  - first:
+      213: 2141824150277652914
+    second: fancy_mansion_room_door_tiles 1_33
+  - first:
+      213: 4251178948540947415
+    second: fancy_mansion_room_door_tiles 1_34
+  - first:
+      213: 4379639443821227352
+    second: fancy_mansion_room_door_tiles 1_35
+  - first:
+      213: 3041614089696084767
+    second: fancy_mansion_room_door_tiles 1_36
+  - first:
+      213: -1672377120634555639
+    second: fancy_mansion_room_door_tiles 1_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_0
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 351
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b8d3e6468c209b0800000000000000
+      internalID: -5115305893067650222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_1
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 351
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c6f802f1ee768790800000000000000
+      internalID: -7528190218209790268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_2
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 351
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f9290ec5ae4f370800000000000000
+      internalID: 8355560893304708918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_3
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 351
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64aa6ee628597ad30800000000000000
+      internalID: 4442683944863181382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_4
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 255
+        width: 34
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21589694e94edd970800000000000000
+      internalID: 8781426216929953042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_5
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 319
+        width: 66
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7e88a64eadd2cb0800000000000000
+      internalID: -4887009346052364321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_6
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 316
+        width: 66
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ca59225440fadb0800000000000000
+      internalID: -4778595984637318140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_7
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 335
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5948f1d149072180800000000000000
+      internalID: -9140326740424898210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_8
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 335
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bccfa24976b9ab10800000000000000
+      internalID: 1993324942014270649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_9
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 320
+        width: 78
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 6, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5e9cb4f32290ec0800000000000000
+      internalID: -3600308771856194053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_10
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 313
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96da8cae9bfafaa10800000000000000
+      internalID: 1922948778953321833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_11
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 313
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913bd99bf49a77230800000000000000
+      internalID: 3636561384006595353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_12
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 287
+        width: 8
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ae86a03285a0f10800000000000000
+      internalID: 2236697072464620111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_13
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 281
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4dd595b50f3d8790800000000000000
+      internalID: -7526290108512346806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_14
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 281
+        width: 34
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dca6b2eff8fd86a0800000000000000
+      internalID: -6445221713793340206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_15
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 316
+        width: 34
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c61702fdbb1e170800000000000000
+      internalID: 8206046563042159734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_16
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 287
+        width: 8
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c131d0f7f20c030800000000000000
+      internalID: 3512859932075695226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_17
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 217
+        width: 78
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b774276b2e623930800000000000000
+      internalID: 4121477741690517424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_18
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 223
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3fe4e5968bd758a0800000000000000
+      internalID: -6316338581276922054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_19
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 223
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb143e090ff0d650800000000000000
+      internalID: 6255780296775703546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_20
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 223
+        width: 8
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5ab284e0899a0a0800000000000000
+      internalID: -6869792569469196844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_21
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 159
+        width: 40
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e570b2784b5936f70800000000000000
+      internalID: 9179345068105598814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_22
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 159
+        width: 40
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e0df66f86017490800000000000000
+      internalID: -7750406270749962611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_23
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 95
+        width: 72
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6171999e047bfb40800000000000000
+      internalID: 5475097378053779818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_24
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 223
+        width: 130
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042ad82dd62cf90a0800000000000000
+      internalID: -6872560729404366272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_25
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 188
+        width: 72
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeaf1d35d245befa0800000000000000
+      internalID: -5770425943888626962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_26
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 201
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a126aece779326fb0800000000000000
+      internalID: -4656095877508996582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_27
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 201
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602ae9ce8813edbc0800000000000000
+      internalID: -3756510575025282554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_28
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 185
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ce23d2748952100800000000000000
+      internalID: 82639599644634179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_29
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 185
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6d7b75b2c51f830800000000000000
+      internalID: 4103162076736247482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_30
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 185
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d15afe7d0c02f170800000000000000
+      internalID: 8210638322754277843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_31
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 185
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51609ce7d76fd22e0800000000000000
+      internalID: -2148790428327410155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_32
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 153
+        width: 34
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10afc6cb2cfd71310800000000000000
+      internalID: 1375814238662883841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_33
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 95
+        width: 98
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b107a087b949bd10800000000000000
+      internalID: 2141824150277652914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_34
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 127
+        width: 6
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dbd660eab83ffa30800000000000000
+      internalID: 4251178948540947415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_35
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 121
+        width: 34
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85de04daeda97cc30800000000000000
+      internalID: 4379639443821227352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 161
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f13882046ebf53a20800000000000000
+      internalID: 3041614089696084767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fancy_mansion_room_door_tiles 1_37
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 22
+        width: 322
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90336129ed58ac8e0800000000000000
+      internalID: -1672377120634555639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9e9811d45bc640a4a8bf29c95b7aa09c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fancy_mansion_room_door_tiles 1_0: -5115305893067650222
+      fancy_mansion_room_door_tiles 1_1: -7528190218209790268
+      fancy_mansion_room_door_tiles 1_10: 1922948778953321833
+      fancy_mansion_room_door_tiles 1_11: 3636561384006595353
+      fancy_mansion_room_door_tiles 1_12: 2236697072464620111
+      fancy_mansion_room_door_tiles 1_13: -7526290108512346806
+      fancy_mansion_room_door_tiles 1_14: -6445221713793340206
+      fancy_mansion_room_door_tiles 1_15: 8206046563042159734
+      fancy_mansion_room_door_tiles 1_16: 3512859932075695226
+      fancy_mansion_room_door_tiles 1_17: 4121477741690517424
+      fancy_mansion_room_door_tiles 1_18: -6316338581276922054
+      fancy_mansion_room_door_tiles 1_19: 6255780296775703546
+      fancy_mansion_room_door_tiles 1_2: 8355560893304708918
+      fancy_mansion_room_door_tiles 1_20: -6869792569469196844
+      fancy_mansion_room_door_tiles 1_21: 9179345068105598814
+      fancy_mansion_room_door_tiles 1_22: -7750406270749962611
+      fancy_mansion_room_door_tiles 1_23: 5475097378053779818
+      fancy_mansion_room_door_tiles 1_24: -6872560729404366272
+      fancy_mansion_room_door_tiles 1_25: -5770425943888626962
+      fancy_mansion_room_door_tiles 1_26: -4656095877508996582
+      fancy_mansion_room_door_tiles 1_27: -3756510575025282554
+      fancy_mansion_room_door_tiles 1_28: 82639599644634179
+      fancy_mansion_room_door_tiles 1_29: 4103162076736247482
+      fancy_mansion_room_door_tiles 1_3: 4442683944863181382
+      fancy_mansion_room_door_tiles 1_30: 8210638322754277843
+      fancy_mansion_room_door_tiles 1_31: -2148790428327410155
+      fancy_mansion_room_door_tiles 1_32: 1375814238662883841
+      fancy_mansion_room_door_tiles 1_33: 2141824150277652914
+      fancy_mansion_room_door_tiles 1_34: 4251178948540947415
+      fancy_mansion_room_door_tiles 1_35: 4379639443821227352
+      fancy_mansion_room_door_tiles 1_36: 3041614089696084767
+      fancy_mansion_room_door_tiles 1_37: -1672377120634555639
+      fancy_mansion_room_door_tiles 1_4: 8781426216929953042
+      fancy_mansion_room_door_tiles 1_5: -4887009346052364321
+      fancy_mansion_room_door_tiles 1_6: -4778595984637318140
+      fancy_mansion_room_door_tiles 1_7: -9140326740424898210
+      fancy_mansion_room_door_tiles 1_8: 1993324942014270649
+      fancy_mansion_room_door_tiles 1_9: -3600308771856194053
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
