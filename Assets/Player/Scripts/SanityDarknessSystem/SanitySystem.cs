@@ -1,5 +1,4 @@
-
-using UnityEngine;
+    using UnityEngine;
 using UnityEngine.UI;
 
 public class SanitySystem : MonoBehaviour
@@ -16,6 +15,10 @@ public class SanitySystem : MonoBehaviour
     [Header("Sanity UI")]
     public Slider sanityBar;
 
+    [Header("Health Integration")]
+    [SerializeField] private PlayerHealth playerHealth;
+    [Min(0f)] public float healthDrainRateWhenSanityDepleted = 10f;
+
     [Header("Environment")]
     public bool isInDarkness = false;
     public bool ghostNearby = false;
@@ -27,6 +30,13 @@ public class SanitySystem : MonoBehaviour
 
     private float shieldTimer = 0f;
     private float cooldownTimer = 0f;
+    private bool sanityDepletionLogged = false;
+
+    void Awake()
+    {
+        if (playerHealth == null)
+            playerHealth = GetComponent<PlayerHealth>();
+    }
 
     void Start()
     {
@@ -48,6 +58,13 @@ public class SanitySystem : MonoBehaviour
 
     void HandleSanity()
     {
+        // Once sanity reaches zero, keep draining health even while the Shield Orb is active.
+        if (currentSanity <= 0f)
+        {
+            OnSanityDepleted();
+            return;
+        }
+
         if (shieldActive)
             return;
 
@@ -70,9 +87,14 @@ public class SanitySystem : MonoBehaviour
 
         currentSanity = Mathf.Clamp(currentSanity, 0f, maxSanity);
 
-        if (currentSanity <= 0)
+        if (currentSanity <= 0f)
         {
+            currentSanity = 0f;
             OnSanityDepleted();
+        }
+        else
+        {
+            sanityDepletionLogged = false;
         }
     }
 
@@ -117,7 +139,17 @@ public class SanitySystem : MonoBehaviour
 
     void OnSanityDepleted()
     {
-        Debug.Log("Sanity Depleted! Player is losing their mind.");
+        if (!sanityDepletionLogged)
+        {
+            Debug.Log("Sanity Depleted! Player is losing their mind.");
+            sanityDepletionLogged = true;
+        }
+
+        if (playerHealth != null && healthDrainRateWhenSanityDepleted > 0f)
+        {
+            playerHealth.TakeSanityDamageOverTime(
+                healthDrainRateWhenSanityDepleted * Time.deltaTime);
+        }
     }
 
     public bool IsShieldProtecting()

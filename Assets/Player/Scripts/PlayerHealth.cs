@@ -68,6 +68,13 @@ public class PlayerHealth : MonoBehaviour
         ApplyDamageMath(amount, bypassShield);
     }
 
+    // Called by SanitySystem when sanity is depleted. Damage uses the normal shield rules
+    // and triggers the existing death event if health reaches zero.
+    public void TakeSanityDamageOverTime(float amount)
+    {
+        ApplyDamageMath(amount, false);
+    }
+
     private bool ApplyDamageMath(float amount, bool bypassShield)
     {
         if (IsDead || amount <= 0f)

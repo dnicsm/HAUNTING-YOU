@@ -10,6 +10,15 @@ public class ShieldOrb : MonoBehaviour
     [Header("Input System")]
     public InputActionReference activateShieldAction;
 
+    private void Awake()
+    {
+        if (sanitySystem == null)
+            sanitySystem = GetComponentInParent<SanitySystem>();
+
+        if (sanitySystem == null)
+            sanitySystem = FindFirstObjectByType<SanitySystem>();
+    }
+
     private void OnEnable()
     {
         if (activateShieldAction != null)
@@ -33,7 +42,10 @@ public class ShieldOrb : MonoBehaviour
         if (sanitySystem != null)
         {
             sanitySystem.ActivateShield();
-            Debug.Log("Shield Activated!");
+        }
+        else
+        {
+            Debug.LogWarning("ShieldOrb: SanitySystem was not found!");
         }
     }
 }
