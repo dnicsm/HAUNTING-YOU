@@ -290,28 +290,49 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    // HEALTH EVENT HANDLERS
+
+    
     private void HandleDied()
     {
+        if (CurrentState == State.Dead)
+            return;
+
         CurrentState = State.Dead;
-        externalVelocity = Vector2.zero;
+
         moveInput = Vector2.zero;
+        externalVelocity = Vector2.zero;
         IsRunning = false;
-        activeMoveSpeed = walkSpeed;
+        activeMoveSpeed = 0f;
+
         rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+
+        if (playerCollider != null)
+            playerCollider.enabled = false;
 
         if (playerVisual != null)
             playerVisual.localPosition = originalVisualPosition;
 
         ClearActionAnimationFlags();
-        SetAnimBool(IsDeadHash, true);
+
+        if (animator != null)
+        {
+            animator.SetBool(IsDeadHash, true);
+        }
+
+        Debug.Log("Player died. Playing death animation.");
     }
 
-    private void HandleRevived()
+    public void AnimationEvent_DeathFinished()
     {
-        CurrentState = State.Normal;
-        externalVelocity = Vector2.zero;
-        rb.linearVelocity = Vector2.zero;
-        CurrentStamina = maxStamina;
+        Debug.Log("Death animation finished!");
+
+        // Show Game Over UI here.
+    }
+
+
 
         SetAnimBool(IsDeadHash, false);
     }
