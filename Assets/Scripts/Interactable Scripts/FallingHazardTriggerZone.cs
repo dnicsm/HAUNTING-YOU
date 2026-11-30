@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Put this on a child of a FallingHazard that has a Collider2D with "Is Trigger" ticked.
-/// It forwards walk-under events to the parent FallingHazard.
-/// </summary>
 [RequireComponent(typeof(Collider2D))]
 public class FallingHazardTriggerZone : MonoBehaviour
 {

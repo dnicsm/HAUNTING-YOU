@@ -2,13 +2,12 @@ using UnityEngine;
 
 public class TrapHazard : MonoBehaviour
 {
-    public enum HazardBehavior { StandardDamage, SlipMud, ShatterGlass, CollapseFloor }
+    public enum HazardBehavior { StandardDamage = 0, ShatterGlass = 2, CollapseFloor = 3 }
     public HazardBehavior behavior;
 
     [Header("Damage & Effects")]
     public float damage = 15f;
     public float continuousDamagePerSec = 5f;
-    public float slipDuration = 2f;
     public bool isFireHazard = false;
     public Transform respawnPoint;
 
@@ -19,16 +18,13 @@ public class TrapHazard : MonoBehaviour
         IPlayerTarget player = other.GetComponentInParent<IPlayerTarget>();
         if (player == null) return;
 
+        AudioManager.Play(Sfx.TrapSnap, transform.position);
+
         switch (behavior)
         {
             case HazardBehavior.StandardDamage:
                 player.TakeDamage(damage, bypassShield: false, isFire: isFireHazard);
                 transform.Rotate(0f, 0f, -45f);
-                break;
-
-            case HazardBehavior.SlipMud:
-                if (player.IsAirborne) break;
-                player.ApplySlip(slipDuration);
                 break;
 
             case HazardBehavior.ShatterGlass:

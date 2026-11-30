@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -33,11 +32,29 @@ public class CabinetInteractable : MonoBehaviour
     [SerializeField] private Transform launchPoint;
 
     [SerializeField] private float launchSpeed = 7f;
-    [SerializeField] private float upwardSpeed = 3f;
     [SerializeField] private float projectileLifetime = 4f;
     [SerializeField] private float spinSpeed = 360f;
 
+    [Header("Ghost Launch")]
+    [SerializeField] private float ghostLaunchCooldown = 8f;
+
     public bool IsOpened { get; private set; }
+
+    private float nextGhostLaunchTime;
+
+    public bool CanGhostLaunch =>
+        !IsOpened &&
+        flyingObjectPrefab != null &&
+        Time.time >= nextGhostLaunchTime;
+
+    public void GhostLaunch(Transform player)
+    {
+        if (!CanGhostLaunch)
+            return;
+
+        nextGhostLaunchTime = Time.time + ghostLaunchCooldown;
+        LaunchObject(player);
+    }
 
     public void ShowPrompt()
     {
@@ -58,6 +75,7 @@ public class CabinetInteractable : MonoBehaviour
 
         IsOpened = true;
         HidePrompt();
+        AudioManager.Play(Sfx.CabinetOpen, transform.position);
 
         CabinetOutcome outcome = ChooseOutcome();
 
@@ -97,7 +115,6 @@ public class CabinetInteractable : MonoBehaviour
         return CabinetOutcome.Attack;
     }
 
-    
     private void SpawnKey()
     {
         if (keyEffectPrefab == null)
@@ -135,8 +152,9 @@ public class CabinetInteractable : MonoBehaviour
 
             Destroy(key);
         }
-    }
 
+        AudioManager.Play(Sfx.KeyFound, spawnPosition);
+    }
 
     private void LaunchObject(Transform player)
     {
@@ -156,7 +174,6 @@ public class CabinetInteractable : MonoBehaviour
             ? launchPoint.position
             : transform.position;
 
-        // Spawn the projectile slightly in front of the launch point.
         Vector2 direction =
             ((Vector2)player.position - (Vector2)spawnPosition).normalized;
 
@@ -181,23 +198,18 @@ public class CabinetInteractable : MonoBehaviour
             return;
         }
 
-        // Make sure the projectile starts moving from a clean state.
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
         rb.gravityScale = 0f;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.simulated = true;
 
-        // Launch toward the player with an upward visual arc.
-        Vector2 launchDirection =
-            direction * launchSpeed + Vector2.up * upwardSpeed;
+        Vector2 launchDirection = direction * launchSpeed;
 
         rb.linearVelocity = launchDirection;
 
-        // Give the projectile a visible spin.
         rb.angularVelocity = spinSpeed;
 
-        // Destroy it after a few seconds.
         Destroy(projectile, projectileLifetime);
 
         Debug.Log("Cabinet launched an object toward the player!");

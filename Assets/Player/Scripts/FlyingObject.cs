@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class FlyingObject : MonoBehaviour
@@ -41,7 +40,6 @@ public class FlyingObject : MonoBehaviour
 
         if (health != null)
         {
-            // Requires PlayerHealth to have a TakeDamage(int) method.
             health.SendMessage(
                 "TakeDamage",
                 damage,

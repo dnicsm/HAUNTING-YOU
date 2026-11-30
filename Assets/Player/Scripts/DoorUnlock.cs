@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using TMPro;
@@ -39,7 +38,6 @@ public class DoorUnlock : MonoBehaviour
         }
     }
 
-    
     private void TryUnlockDoor()
     {
         if (isUnlocking || isUnlocked)
@@ -54,6 +52,7 @@ public class DoorUnlock : MonoBehaviour
         if (KeyInventory.Instance.KeyCount <= 0)
         {
             Debug.Log("You don't have a key!");
+            AudioManager.Play(Sfx.DoorLocked, transform.position);
 
             if (interactionPrompt != null)
                 interactionPrompt.text = "You need a key!";
@@ -78,6 +77,8 @@ public class DoorUnlock : MonoBehaviour
             return;
         }
 
+        AudioManager.Play(Sfx.KeyFlyToDoor);
+
         keyFlyAnimation.FlyKeyToPosition(
             transform.position,
             FinishUnlock
@@ -94,10 +95,10 @@ public class DoorUnlock : MonoBehaviour
 
         isUnlocked = true;
         isUnlocking = false;
+        AudioManager.Play(Sfx.DoorUnlock, transform.position);
 
         Debug.Log("Door unlocked!");
     }
-
 
     public void PlayerEnteredRange()
     {

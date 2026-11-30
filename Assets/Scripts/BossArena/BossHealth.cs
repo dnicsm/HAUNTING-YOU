@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class BossHealth : MonoBehaviour
@@ -25,11 +24,16 @@ public class BossHealth : MonoBehaviour
         {
             Die();
         }
+        else
+        {
+            AudioManager.Play(Sfx.BossHit, transform.position);
+        }
     }
 
     private void Die()
     {
         Debug.Log("Boss Defeated!");
+        AudioManager.Play(Sfx.BossDeath, transform.position);
 
         arenaController.CompleteEncounter();
 

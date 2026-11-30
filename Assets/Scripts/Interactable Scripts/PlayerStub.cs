@@ -85,34 +85,13 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
         return best;
     }
 
-    // public void TakeDamage(float amount, bool bypassShield = false, bool isFire = false)
-    // {
-    //     if (playerHealth == null || amount <= 0f) return;
-    //     if (IsInvulnerable) return;
-
-    //     // if (isFire)
-    //     //     playerHealth.TakeFireDamage(amount, bypassShield);
-    //     // else
-    //     //     playerHealth.TakeDamage(amount, bypassShield);
-
-    // }
-
     public void TakeDamage(float amount, bool bypassShield = false, bool isFire = false)
     {
         if (playerHealth == null || amount <= 0f) return;
         if (IsInvulnerable) return;
 
-        // TEMPORARY: Use the existing one-parameter method.
         playerHealth.TakeDamage(amount);
     }
-
-    // public void TakeContinuousDamage(float amount, bool bypassShield = false)
-    // {
-    //     if (playerHealth == null || amount <= 0f) return;
-    //     if (IsInvulnerable) return;
-
-    //     playerHealth.TakeDamageOverTime(amount, bypassShield);
-    // }
 
     public void TakeContinuousDamage(float amount, bool bypassShield = false)
     {
@@ -122,48 +101,28 @@ public class PlayerStub : MonoBehaviour, IPlayerTarget
         playerHealth.TakeDamage(amount);
     }
 
-    // public void BreakShield()
-    // {
-    //     if (playerHealth != null)
-    //         playerHealth.BreakShield();
-    // }
-
     public void BreakShield()
     {
-        // TEMPORARY: Shield-breaking functionality disabled.
-        Debug.Log("[Player] BreakShield temporarily disabled.");
+        PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();
+        if (orbs != null && orbs.CurrentShield > 0)
+            orbs.UseShield(orbs.CurrentShield);
     }
-
-    // public bool AddShield(float amount)
-    // {
-    //     if (playerHealth == null || playerHealth.IsDead) return false;
-    //     if (playerHealth.CurrentShield >= playerHealth.MaxShield) return false;
-
-    //     playerHealth.AddShield(amount);
-    //     return true;
-    // }
-
-    // public bool RestoreHealth(float amount)
-    // {
-    //     if (playerHealth == null || playerHealth.IsDead) return false;
-    //     if (playerHealth.CurrentHealth >= playerHealth.MaxHealth) return false;
-
-    //     playerHealth.RestoreHealth(amount);
-    //     return true;
-    // }
 
     public bool AddShield(float amount)
     {
-        // TEMPORARY: Shield functionality disabled.
-        Debug.Log("[Player] AddShield temporarily disabled.");
-        return false;
+        if (playerHealth != null && playerHealth.IsDead) return false;
+
+        PlayerOrbShield orbs = GetComponent<PlayerOrbShield>();
+        return orbs != null && orbs.CollectOrb(1);
     }
 
     public bool RestoreHealth(float amount)
     {
-        // TEMPORARY: Health restoration functionality disabled.
-        Debug.Log("[Player] RestoreHealth temporarily disabled.");
-        return false;
+        if (playerHealth == null || playerHealth.IsDead) return false;
+
+        float before = playerHealth.CurrentHealth;
+        playerHealth.RestoreHealth(amount);
+        return playerHealth.CurrentHealth > before;
     }
 
     public bool RestoreSanity(float amount)

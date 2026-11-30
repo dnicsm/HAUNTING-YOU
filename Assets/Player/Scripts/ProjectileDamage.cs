@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class ProjectileDamage : MonoBehaviour
@@ -10,24 +9,40 @@ public class ProjectileDamage : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        TryHit(other);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        TryHit(collision.collider);
+    }
+
+    private void TryHit(Collider2D other)
+    {
         if (hasHit)
             return;
 
         if (!other.CompareTag("Player"))
             return;
 
-        PlayerHealth playerHealth =
-            other.GetComponentInParent<PlayerHealth>();
+        IPlayerTarget target = other.GetComponentInParent<IPlayerTarget>();
+        PlayerHealth playerHealth = other.GetComponentInParent<PlayerHealth>();
 
-        if (playerHealth == null)
+        if (target == null && playerHealth == null)
         {
             Debug.LogWarning("PlayerHealth script not found!");
             return;
         }
 
+        if (target != null && target.IsInvulnerable)
+            return;
+
         hasHit = true;
 
-        playerHealth.TakeDamage(damageAmount);
+        if (target != null)
+            target.TakeDamage(damageAmount);
+        else
+            playerHealth.TakeDamage(damageAmount);
 
         Destroy(gameObject);
     }
