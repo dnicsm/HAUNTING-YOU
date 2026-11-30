@@ -2123,7 +2123,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 127
 --- !u!114 &89047367
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6047,7 +6047,6 @@ MonoBehaviour:
   flyingKeyPrefab: {fileID: 6268772632663517711, guid: 035a2842619f647438dd9e154484c0a8, type: 3}
   flyDuration: 0.7
   startScale: 0.7
-  endScale: 0.25
 --- !u!4 &157275080
 Transform:
   m_ObjectHideFlags: 0
@@ -40168,7 +40167,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -879.9974, y: -470.00006}
+  m_AnchoredPosition: {x: -879.9974, y: -375}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &801023726
@@ -76676,7 +76675,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 127
 --- !u!114 &1464808530
 MonoBehaviour:
   m_ObjectHideFlags: 0
