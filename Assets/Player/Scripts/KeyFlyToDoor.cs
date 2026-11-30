@@ -1,6 +1,7 @@
 
-using System.Collections;
 using UnityEngine;
+using DG.Tweening;
+using System;
 
 public class KeyFlyToDoor : MonoBehaviour
 {
@@ -10,96 +11,90 @@ public class KeyFlyToDoor : MonoBehaviour
 
     [Header("Animation")]
     [SerializeField] private float flyDuration = 0.7f;
-    [SerializeField] private float popScale = 1.3f;
-    [SerializeField] private float keyScale = 1f;
-    [SerializeField] private float keyZPosition = 0f;
+    [SerializeField] private float startScale = 0.7f;
+    [SerializeField] private float endScale = 0.25f;
 
     private Camera mainCamera;
+    private Tween activeTween;
 
     private void Awake()
     {
         mainCamera = Camera.main;
+
+        if (keyHUDTarget == null &&
+            KeyHUDReferences.Instance != null)
+        {
+            keyHUDTarget = KeyHUDReferences.Instance.KeyTarget;
+        }
     }
 
-    public IEnumerator FlyKeyToPosition(Vector3 doorPosition)
+    public void FlyKeyToPosition(Vector3 doorPosition, Action onComplete)
     {
-        if (keyHUDTarget == null || flyingKeyPrefab == null)
-        {
-            Debug.LogError("KeyFlyToDoor is missing references!");
-            yield break;
-        }
-
         if (mainCamera == null)
+            mainCamera = Camera.main;
+
+        if (keyHUDTarget == null &&
+            KeyHUDReferences.Instance != null)
         {
-            Debug.LogError("Main Camera not found!");
-            yield break;
+            keyHUDTarget = KeyHUDReferences.Instance.KeyTarget;
         }
 
-        // Get the HUD key's screen position
-        Vector3 startScreenPosition =
+        if (mainCamera == null ||
+            keyHUDTarget == null ||
+            flyingKeyPrefab == null)
+        {
+            Debug.LogWarning("KeyFlyToDoor is missing a required reference.", this);
+            onComplete?.Invoke();
+            return;
+        }
+
+        Camera canvasCamera = null;
+        Canvas canvas = keyHUDTarget.GetComponentInParent<Canvas>();
+
+        if (canvas != null &&
+            canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            canvasCamera = canvas.worldCamera;
+        }
+
+        Vector2 screenPosition =
             RectTransformUtility.WorldToScreenPoint(
-                keyHUDTarget.GetComponentInParent<Canvas>().renderMode
-                    == RenderMode.ScreenSpaceOverlay
-                    ? null
-                    : keyHUDTarget.GetComponentInParent<Canvas>().worldCamera,
+                canvasCamera,
                 keyHUDTarget.position
             );
 
-        // Convert HUD screen position into world position
-        startScreenPosition.z = Mathf.Abs(
-            mainCamera.transform.position.z - keyZPosition
+        float cameraDistance = Mathf.Abs(
+            mainCamera.transform.position.z - doorPosition.z
         );
 
-        Vector3 startWorldPosition =
-            mainCamera.ScreenToWorldPoint(startScreenPosition);
+        Vector3 startWorldPosition = mainCamera.ScreenToWorldPoint(
+            new Vector3(
+                screenPosition.x,
+                screenPosition.y,
+                cameraDistance
+            )
+        );
 
-        startWorldPosition.z = keyZPosition;
+        startWorldPosition.z = doorPosition.z;
+        doorPosition.z = startWorldPosition.z;
 
-        // Create the flying key
         GameObject flyingKey = Instantiate(
             flyingKeyPrefab,
             startWorldPosition,
             Quaternion.identity
         );
 
-        flyingKey.transform.localScale =
-            flyingKeyPrefab.transform.localScale * keyScale;
+        flyingKey.transform.localScale *= startScale;
 
-        Vector3 originalScale = flyingKey.transform.localScale;
+        activeTween?.Kill();
 
-        // Start position and target position
-        Vector3 targetPosition = doorPosition;
-        targetPosition.z = keyZPosition;
-
-        float timer = 0f;
-
-        while (timer < flyDuration)
-        {
-            timer += Time.deltaTime;
-
-            float t = Mathf.Clamp01(timer / flyDuration);
-
-            // Smooth movement toward door
-            float smoothT = Mathf.SmoothStep(0f, 1f, t);
-
-            flyingKey.transform.position = Vector3.Lerp(
-                startWorldPosition,
-                targetPosition,
-                smoothT
-            );
-
-            // Slightly enlarge the key while flying
-            float scale = Mathf.Lerp(1f, popScale, t);
-
-            flyingKey.transform.localScale =
-                originalScale * scale;
-
-            yield return null;
-        }
-
-        // Snap to the door position
-        flyingKey.transform.position = targetPosition;
-
-        Destroy(flyingKey);
+        activeTween = flyingKey.transform
+            .DOMove(doorPosition, flyDuration)
+            .SetEase(Ease.InCubic)
+            .OnComplete(() =>
+            {
+                onComplete?.Invoke();
+                Destroy(flyingKey);
+            });
     }
 }

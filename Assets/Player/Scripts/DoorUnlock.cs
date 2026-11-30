@@ -39,16 +39,19 @@ public class DoorUnlock : MonoBehaviour
         }
     }
 
+    
     private void TryUnlockDoor()
     {
+        if (isUnlocking || isUnlocked)
+            return;
+
         if (KeyInventory.Instance == null)
         {
             Debug.LogError("KeyInventory instance not found!");
             return;
         }
 
-        // Check and deduct one key
-        if (!KeyInventory.Instance.TryUseKey())
+        if (KeyInventory.Instance.KeyCount <= 0)
         {
             Debug.Log("You don't have a key!");
 
@@ -58,26 +61,31 @@ public class DoorUnlock : MonoBehaviour
             return;
         }
 
-        // Prevent multiple interactions
         isUnlocking = true;
 
         if (interactionPrompt != null)
             interactionPrompt.gameObject.SetActive(false);
 
-        StartCoroutine(UnlockDoorSequence());
-    }
-
-    private IEnumerator UnlockDoorSequence()
-    {
-        // Fly the key from HUD to the door
-        if (keyFlyAnimation != null)
+        if (!KeyInventory.Instance.TryUseKey())
         {
-            yield return StartCoroutine(
-                keyFlyAnimation.FlyKeyToPosition(transform.position)
-            );
+            isUnlocking = false;
+            return;
         }
 
-        // Remove the door after the key arrives
+        if (keyFlyAnimation == null)
+        {
+            FinishUnlock();
+            return;
+        }
+
+        keyFlyAnimation.FlyKeyToPosition(
+            transform.position,
+            FinishUnlock
+        );
+    }
+
+    private void FinishUnlock()
+    {
         if (doorCollider != null)
             doorCollider.enabled = false;
 
@@ -89,6 +97,7 @@ public class DoorUnlock : MonoBehaviour
 
         Debug.Log("Door unlocked!");
     }
+
 
     public void PlayerEnteredRange()
     {

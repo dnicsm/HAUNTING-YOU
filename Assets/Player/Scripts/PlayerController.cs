@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float mudRunSpeed = 1.5f;
 
     private bool isInStickyMud = false;
+    public float MaxStamina => maxStamina;
 
 
 

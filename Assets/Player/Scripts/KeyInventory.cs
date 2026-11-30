@@ -1,13 +1,9 @@
 
 using UnityEngine;
-using TMPro;
 
 public class KeyInventory : MonoBehaviour
 {
     public static KeyInventory Instance { get; private set; }
-
-    [Header("Key HUD")]
-    [SerializeField] private TMP_Text keyAmountText;
 
     public int KeyCount { get; private set; }
 
@@ -20,13 +16,17 @@ public class KeyInventory : MonoBehaviour
         }
 
         Instance = this;
-        UpdateHUD();
+    }
+
+    private void Start()
+    {
+        UpdateHUD(false);
     }
 
     public void AddKey()
     {
         KeyCount++;
-        UpdateHUD();
+        UpdateHUD(true);
     }
 
     public bool TryUseKey()
@@ -35,14 +35,26 @@ public class KeyInventory : MonoBehaviour
             return false;
 
         KeyCount--;
-        UpdateHUD();
+        UpdateHUD(true);
 
         return true;
     }
 
-    private void UpdateHUD()
+    private void UpdateHUD(bool animate)
     {
-        if (keyAmountText != null)
-            keyAmountText.text = KeyCount.ToString();
+        if (GameHUD.Instance != null)
+            GameHUD.Instance.SetKeyCount(KeyCount, animate);
+    }
+
+    public void SetKeyCount(int amount)
+    {
+        KeyCount = Mathf.Max(0, amount);
+        UpdateHUD(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 }
