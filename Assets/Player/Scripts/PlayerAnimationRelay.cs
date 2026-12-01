@@ -7,6 +7,11 @@ public class PlayerAnimationRelay : MonoBehaviour
     private void Awake()
     {
         playerController = GetComponentInParent<PlayerController>();
+
+        Debug.Log(
+            "Animation Relay found PlayerController: " +
+            (playerController != null)
+        );
     }
 
     public void AnimationEvent_EndJump()
@@ -21,6 +26,8 @@ public class PlayerAnimationRelay : MonoBehaviour
 
     public void AnimationEvent_DeathFinished()
     {
+        Debug.Log("Death animation event reached!");
+
         playerController?.AnimationEvent_DeathFinished();
     }
 }

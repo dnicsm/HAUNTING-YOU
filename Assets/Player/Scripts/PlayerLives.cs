@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using UnityEngine;
@@ -17,8 +18,8 @@ public class PlayerLives : MonoBehaviour
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private SanitySystem sanity;
     [SerializeField] private SpriteRenderer playerSprite;
-    [SerializeField] private DeathScreen deathScreen;
 
+    public bool HasNoLivesLeft => LivesLeft <= 0;
     public int LivesLeft { get; private set; }
     public int MaxLives => maxLives;
 
@@ -26,28 +27,32 @@ public class PlayerLives : MonoBehaviour
 
     private void Awake()
     {
-        if (playerHealth == null) playerHealth = GetComponent<PlayerHealth>();
-        if (sanity == null) sanity = GetComponent<SanitySystem>();
-        if (playerSprite == null) playerSprite = GetComponentInChildren<SpriteRenderer>();
+        if (playerHealth == null)
+            playerHealth = GetComponent<PlayerHealth>();
+
+        if (sanity == null)
+            sanity = GetComponent<SanitySystem>();
+
+        if (playerSprite == null)
+            playerSprite = GetComponentInChildren<SpriteRenderer>();
 
         LivesLeft = maxLives;
     }
 
     private void OnEnable()
     {
-        if (playerHealth != null) playerHealth.OnDied += HandleDied;
+        if (playerHealth != null)
+            playerHealth.OnDied += HandleDied;
     }
 
     private void OnDisable()
     {
-        if (playerHealth != null) playerHealth.OnDied -= HandleDied;
+        if (playerHealth != null)
+            playerHealth.OnDied -= HandleDied;
     }
 
     private void HandleDied()
     {
-        if (playerHealth.CurrentHealth > 0f)
-            return;
-
         LivesLeft = Mathf.Max(0, LivesLeft - 1);
         OnLivesChanged?.Invoke(LivesLeft);
 
@@ -56,14 +61,9 @@ public class PlayerLives : MonoBehaviour
             AudioManager.Play(Sfx.LifeLost, transform.position);
             StartCoroutine(ReviveRoutine());
         }
-        else if (LivesLeft <= 0 && playerHealth.CurrentHealth <= 0f)
+        else
         {
-            AudioManager.Play(Sfx.PlayerDeath, transform.position);
-
-            if (deathScreen != null)
-                deathScreen.Show();
-            else
-                Debug.LogWarning("PlayerLives: no DeathScreen assigned.", this);
+            Debug.Log("Final life lost.");
         }
     }
 
@@ -89,6 +89,7 @@ public class PlayerLives : MonoBehaviour
         while (timer < flickerDuration)
         {
             playerSprite.enabled = !playerSprite.enabled;
+
             yield return new WaitForSeconds(flickerInterval);
             timer += flickerInterval;
         }

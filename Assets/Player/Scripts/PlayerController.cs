@@ -45,6 +45,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private Transform playerVisual;
     [SerializeField] private PlayerHealth playerHealth;
+    [SerializeField] private string deathStatePath = "Base Layer.Death";
+    [SerializeField] private PlayerLives playerLives;
 
     [Header("Camera Follow")]
     [SerializeField] private Transform cameraTransform;
@@ -75,6 +77,7 @@ public class PlayerController : MonoBehaviour
     private float jumpTimer;
     private Vector3 originalVisualPosition;
     private Vector2 externalVelocity;
+    public DeathScreen deathScreen;
 
     private static readonly int MoveXHash = Animator.StringToHash("MoveX");
     private static readonly int MoveYHash = Animator.StringToHash("MoveY");
@@ -136,6 +139,9 @@ public class PlayerController : MonoBehaviour
             if (animator == null)
                 animator = playerVisual.GetComponent<Animator>();
         }
+
+        if (playerLives == null)
+        playerLives = GetComponent<PlayerLives>();
 
         CurrentStamina = maxStamina;
         activeMoveSpeed = walkSpeed;
@@ -295,6 +301,7 @@ public class PlayerController : MonoBehaviour
         if (CurrentState == State.Dead)
             return;
 
+        // Stop movement immediately.
         CurrentState = State.Dead;
 
         moveInput = Vector2.zero;
@@ -305,35 +312,73 @@ public class PlayerController : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
 
-        if (playerCollider != null)
-            playerCollider.enabled = false;
-
-        if (playerVisual != null)
-            playerVisual.localPosition = originalVisualPosition;
-
         ClearActionAnimationFlags();
 
-        if (animator != null)
+        // Wait one frame so PlayerLives can deduct the lost life.
+        StartCoroutine(CheckFinalDeath());
+    }
+
+    private System.Collections.IEnumerator CheckFinalDeath()
+    {
+        yield return null;
+
+        // If lives remain, PlayerLives will handle revival.
+        if (playerLives != null && !playerLives.HasNoLivesLeft)
         {
-            animator.SetBool(IsDeadHash, true);
+            Debug.Log("Player lost a life. Waiting for revival.");
+            yield break;
         }
 
-        Debug.Log("Player died. Playing death animation.");
+        // Final death.
+        Debug.Log("No lives remaining. Playing final death animation.");
+
+        if (animator == null)
+        {
+            Debug.LogError("Death Animator reference is missing!");
+            yield break;
+        }
+
+        animator.enabled = true;
+        animator.speed = 1f;
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+        animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+
+        int deathHash = Animator.StringToHash(deathStatePath);
+
+        if (!animator.HasState(0, deathHash))
+        {
+            Debug.LogError("Death state not found: " + deathStatePath);
+            yield break;
+        }
+
+        animator.Play(deathHash, 0, 0f);
+        animator.Update(0f);
+
+        Debug.Log("Final death animation started!");
     }
 
     public void AnimationEvent_DeathFinished()
     {
         Debug.Log("Death animation finished!");
-    }
 
+        if (deathScreen != null)
+        {
+            deathScreen.Show();
+        }
+        else
+        {
+            Debug.LogWarning("DeathScreen reference is missing!");
+        }
+    }
     private void HandleRevived()
     {
         CurrentState = State.Normal;
+
         moveInput = Vector2.zero;
         externalVelocity = Vector2.zero;
+
         IsRunning = false;
-        activeMoveSpeed = walkSpeed;
-        CurrentStamina = maxStamina;
+        activeMoveSpeed = isInStickyMud ? mudWalkSpeed : walkSpeed;
 
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
@@ -347,6 +392,8 @@ public class PlayerController : MonoBehaviour
             animator.Rebind();
             animator.Update(0f);
         }
+
+        Debug.Log("Player revived. Movement enabled.");
     }
 
     private void UpdateStamina()
