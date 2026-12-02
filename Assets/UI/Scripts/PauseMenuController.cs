@@ -10,6 +10,9 @@ public class PauseMenuController : MonoBehaviour
 
     [Header("Panels")]
     [SerializeField] private CanvasGroup pausePanel;
+    [SerializeField] private RectTransform pauseBox;
+    [SerializeField] private float openDuration = 0.5f;
+    [SerializeField] private float closeDuration = 0.35f;
 
     [Header("Buttons")]
     [SerializeField] private Button resumeButton;
@@ -54,6 +57,8 @@ public class PauseMenuController : MonoBehaviour
     private void Awake()
     {
         IsPaused = false;
+        if (pauseBox == null && pausePanel != null)
+            pauseBox = pausePanel.transform.Find("Box") as RectTransform;
         UITweens.HideImmediate(pausePanel);
 
         if (resumeButton) resumeButton.onClick.AddListener(Resume);
@@ -107,7 +112,7 @@ public class PauseMenuController : MonoBehaviour
         if (playTutorialButton != null)
             playTutorialButton.interactable = !BossFightRunning();
 
-        UITweens.ShowPanel(pausePanel);
+        UITweens.SlideOpen(pausePanel, pauseBox, openDuration);
         Select(resumeButton);
     }
 
@@ -123,7 +128,7 @@ public class PauseMenuController : MonoBehaviour
         AudioListener.pause = false;
         RestorePlayerInput();
 
-        UITweens.HidePanel(pausePanel);
+        UITweens.SlideClose(pausePanel, pauseBox, closeDuration);
         Select(null);
     }
 

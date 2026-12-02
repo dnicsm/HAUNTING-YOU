@@ -88,6 +88,8 @@ public class TutorialController : MonoBehaviour
     [SerializeField] private CanvasGroup endToast;
     [SerializeField] private TMP_Text endToastText;
     [SerializeField] private float endToastSeconds = 3f;
+    [SerializeField] private float fadeInDuration = 0.4f;
+    [SerializeField] private float fadeOutDuration = 0.3f;
 
     [Header("Gameplay hooks")]
     [SerializeField] private Collider2D tutorialDoor;
@@ -178,7 +180,7 @@ public class TutorialController : MonoBehaviour
         stepDone = new bool[steps.Count];
         current = 0;
 
-        UITweens.ShowPanel(tutorialPanel);
+        UITweens.FadeOpen(tutorialPanel, fadeInDuration);
         ShowStep(0, animate: false);
     }
 
@@ -247,7 +249,7 @@ public class TutorialController : MonoBehaviour
         PlayerPrefs.Save();
 
         nextPulse?.Kill();
-        UITweens.HidePanel(tutorialPanel);
+        UITweens.FadeClose(tutorialPanel, fadeOutDuration);
 
         if (endToast == null) return;
 
@@ -258,8 +260,8 @@ public class TutorialController : MonoBehaviour
                 : "Tutorial complete! The house is open... good luck.";
         }
 
-        UITweens.ShowPanel(endToast);
-        DOVirtual.DelayedCall(endToastSeconds, () => UITweens.HidePanel(endToast), ignoreTimeScale: true);
+        UITweens.FadeOpen(endToast, fadeInDuration);
+        DOVirtual.DelayedCall(endToastSeconds, () => UITweens.FadeClose(endToast, fadeOutDuration), ignoreTimeScale: true);
     }
 
     private void ShowStep(int index, bool animate, int direction = 1)
