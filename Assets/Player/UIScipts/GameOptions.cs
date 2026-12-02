@@ -103,8 +103,21 @@ public class GameOptions : MonoBehaviour
     {
         PlayerPrefs.SetInt(SfxEnabledKey, on ? 1 : 0);
         PlayerPrefs.Save();
-        AudioManager.SetSfxVolume(on ? PlayerPrefs.GetFloat(SfxSliderKey, 1f) : 0f);
-        AudioManager.Play(Sfx.UIClick);
+
+        if (on)
+        {
+            AudioManager.SetSfxVolume(
+                PlayerPrefs.GetFloat(SfxSliderKey, 1f)
+            );
+
+            AudioManager.Play(Sfx.UIClick);
+        }
+        else
+        {
+            AudioManager.Play(Sfx.UIClick);
+
+            AudioManager.SetSfxVolume(0f);
+        }
     }
 
     public void SetMasterVolume(float value)
